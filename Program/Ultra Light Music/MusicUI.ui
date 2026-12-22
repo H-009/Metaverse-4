@@ -1,0 +1,1825 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MusicPlayer</class>
+ <widget class="QWidget" name="MusicPlayer">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1250</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MusicPlayer</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget
+{
+background-color:rgb(38，38，38)
+}</string>
+  </property>
+  <widget class="QWidget" name="MusicPlayer_Bottom_Widget" native="true">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1250</width>
+     <height>800</height>
+    </rect>
+   </property>
+   <property name="layoutDirection">
+    <enum>Qt::LeftToRight</enum>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QWidget {
+    background-color: rgba(38, 38, 38,0);
+}
+</string>
+   </property>
+   <widget class="QWidget" name="Song_Menu_Widget" native="true">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>70</width>
+      <height>800</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>70</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>16777215</width>
+      <height>16777215</height>
+     </size>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QWidget
+{
+background-color:rgba(38,38,38)
+} </string>
+    </property>
+    <widget class="QLabel" name="number_Label_3">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>70</width>
+       <height>50</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>70</width>
+       <height>50</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>70</width>
+       <height>50</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>11</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+     </property>
+     <property name="text">
+      <string>U L</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="song_Button">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>50</y>
+       <width>70</width>
+       <height>60</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>70</width>
+       <height>60</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>12</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton
+{
+    background-color: rgba(30, 30, 30,0);
+    color: rgb(30, 200, 150);
+    border: none;
+}
+
+QPushButton:disabled
+{
+    background-color: rgb(30, 200, 150, 0.1);
+    color: rgb(30, 200, 150);
+    border: none;
+    border-left: 2px solid rgb(30, 200, 150);  /* 禁用时显示右侧边框 */
+}
+
+QPushButton:hover
+{
+    background-color: rgba(30, 200, 150, 0.1);
+}
+
+QPushButton:pressed
+{
+    background-color: rgb(30, 200, 150, 0.2);
+    color: rgb(30, 200, 150);
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="icon">
+      <iconset resource="MusicResources.qrc">
+       <normaloff>:/ico/MusicIco/home.png</normaloff>
+       <disabledoff>:/ico/MusicIco/home.png</disabledoff>:/ico/MusicIco/home.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>24</width>
+       <height>24</height>
+      </size>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="details_Button">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>110</y>
+       <width>70</width>
+       <height>60</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>70</width>
+       <height>60</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>12</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton
+{
+    background-color: rgba(30, 30, 30,0);
+    color: rgb(30, 200, 150);
+    border: none;
+}
+
+QPushButton:disabled
+{
+    background-color: rgb(30, 200, 150, 0.1);
+    color: rgb(30, 200, 150);
+    border: none;
+    border-left: 2px solid rgb(30, 200, 150);  /* 禁用时显示右侧边框 */
+}
+
+QPushButton:hover
+{
+    background-color: rgba(30, 200, 150, 0.1);
+}
+
+QPushButton:pressed
+{
+    background-color: rgb(30, 200, 150, 0.2);
+    color: rgb(30, 200, 150);
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="icon">
+      <iconset resource="MusicResources.qrc">
+       <normaloff>:/ico/MusicIco/details.png</normaloff>
+       <disabledoff>:/ico/MusicIco/details.png</disabledoff>:/ico/MusicIco/details.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>24</width>
+       <height>24</height>
+      </size>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="set_Button">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>170</y>
+       <width>70</width>
+       <height>60</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>70</width>
+       <height>60</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>12</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton
+{
+    background-color: rgba(30, 30, 30,0);
+    color: rgb(30, 200, 150);
+    border: none;
+}
+
+QPushButton:disabled
+{
+    background-color: rgb(30, 200, 150, 0.1);
+    color: rgb(30, 200, 150);
+    border: none;
+    border-left: 2px solid rgb(30, 200, 150);  /* 禁用时显示右侧边框 */
+}
+
+QPushButton:hover
+{
+    background-color: rgba(30, 200, 150, 0.1);
+}
+
+QPushButton:pressed
+{
+    background-color: rgb(30, 200, 150, 0.2);
+    color: rgb(30, 200, 150);
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="icon">
+      <iconset resource="MusicResources.qrc">
+       <normaloff>:/ico/MusicIco/set.png</normaloff>
+       <disabledoff>:/ico/MusicIco/set.png</disabledoff>:/ico/MusicIco/set.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>24</width>
+       <height>24</height>
+      </size>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QStackedWidget" name="Center_StackedWidget">
+    <property name="geometry">
+     <rect>
+      <x>70</x>
+      <y>1</y>
+      <width>1180</width>
+      <height>741</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>1180</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="currentIndex">
+     <number>2</number>
+    </property>
+    <widget class="QWidget" name="page">
+     <widget class="QListWidget" name="music_song_ListWidget">
+      <property name="geometry">
+       <rect>
+        <x>200</x>
+        <y>30</y>
+        <width>980</width>
+        <height>705</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>12</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QListWidget {
+	border-radius:5px;
+    background-color: rgba(255,255,255,0.2); /* 设置QListWidget的背景色 */
+}
+
+QListWidget::item {
+    background-color: rgba(255, 255, 255,0); /* 设置QListWidgetItem的背景色 */
+    color:rgb(50, 50, 50); /* 设置文字颜色 */
+    padding: 5px; /* 设置每个项的内边距 */
+}
+
+QListWidget::item:selected {
+    background-color: rgba(255, 255, 255,0.15); /* 设置选中项的背景色 */
+    color:rgb(50, 50, 50); /* 设置选中项的文字颜色 */
+}
+
+QListWidget::item:hover {
+    background-color: rgba(255, 255, 255,0.1); /* 设置鼠标悬停时项的背景色 */
+	color:rgb(50, 50, 50); /* 设置选中项的文字颜色 */
+}
+
+
+QScrollBar:vertical {
+    border: none; /*无边框*/
+    background:rgb(0, 0, 0,0); /*透明背景*/
+    width:12px; /*宽度*/
+}
+
+QScrollBar::handle:vertical {
+	background: rgba(255, 255, 255,0.2); /*滑块颜色*/
+    min-height: 20px; /*手柄最小高度*/
+    max-height: 20px; /*手柄最大高度*/
+    margin: 0 0px 0 0px; /*无外边框*/
+    border-radius: 6px; /*圆角*/
+}
+QScrollBar::add-line:vertical {
+    height: 0px; /*隐藏增加行*/
+}
+
+QScrollBar::sub-line:vertical {
+    height: 0 px; /*隐藏滚动条轨道*/
+}
+
+QScrollBar::sub-page:vertical {
+    background: rgba(0, 0, 0, 0); /*透明滚动条轨道*/
+}
+
+QScrollBar::add-page:vertical {
+    background: rgba(0, 0, 0, 0); /*透明增加行*/
+}
+</string>
+      </property>
+      <property name="horizontalScrollBarPolicy">
+       <enum>Qt::ScrollBarAlwaysOff</enum>
+      </property>
+     </widget>
+     <widget class="QListWidget" name="music_playlist_ListWidget">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>30</y>
+        <width>200</width>
+        <height>705</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>12</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QListWidget {
+	border-radius:5px;
+    background-color: rgba(255,255,255,0.2); /* 设置QListWidget的背景色 */
+}
+
+QListWidget::item {
+    background-color: rgba(255, 255, 255,0); /* 设置QListWidgetItem的背景色 */
+    color:rgb(50, 50, 50); /* 设置文字颜色 */
+    padding: 5px; /* 设置每个项的内边距 */
+}
+
+QListWidget::item:selected {
+    background-color: rgba(255, 255, 255,0.15); /* 设置选中项的背景色 */
+    color:rgb(50, 50, 50); /* 设置选中项的文字颜色 */
+}
+
+QListWidget::item:hover {
+    background-color: rgba(255, 255, 255,0.1); /* 设置鼠标悬停时项的背景色 */
+	color:rgb(50, 50, 50); /* 设置选中项的文字颜色 */
+}
+
+
+QScrollBar:vertical {
+    border: none; /*无边框*/
+    background:rgb(0, 0, 0,0); /*透明背景*/
+    width:12px; /*宽度*/
+}
+
+QScrollBar::handle:vertical {
+	background: rgba(255, 255, 255,0.2); /*滑块颜色*/
+    min-height: 20px; /*手柄最小高度*/
+    max-height: 20px; /*手柄最大高度*/
+    margin: 0 0px 0 0px; /*无外边框*/
+    border-radius: 6px; /*圆角*/
+}
+QScrollBar::add-line:vertical {
+    height: 0px; /*隐藏增加行*/
+}
+
+QScrollBar::sub-line:vertical {
+    height: 0 px; /*隐藏滚动条轨道*/
+}
+
+QScrollBar::sub-page:vertical {
+    background: rgba(0, 0, 0, 0); /*透明滚动条轨道*/
+}
+
+QScrollBar::add-page:vertical {
+    background: rgba(0, 0, 0, 0); /*透明增加行*/
+}
+</string>
+      </property>
+      <property name="horizontalScrollBarPolicy">
+       <enum>Qt::ScrollBarAlwaysOff</enum>
+      </property>
+      <property name="autoScroll">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLabel" name="number_Label_4">
+      <property name="geometry">
+       <rect>
+        <x>5</x>
+        <y>5</y>
+        <width>35</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+      </property>
+      <property name="text">
+       <string>歌单</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="number_Label_5">
+      <property name="geometry">
+       <rect>
+        <x>205</x>
+        <y>5</y>
+        <width>35</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+      </property>
+      <property name="text">
+       <string>歌曲</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="Center_Details_Botton">
+     <widget class="QWidget" name="Center_Details_Page_Widget" native="true">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1180</width>
+        <height>735</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
+      <widget class="QLabel" name="details_cover_Label">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>10</y>
+         <width>300</width>
+         <height>300</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <family>黑体</family>
+         <pointsize>16</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="textFormat">
+        <enum>Qt::AutoText</enum>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+      </widget>
+      <widget class="QLabel" name="music_album_Label_2">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>370</y>
+         <width>1161</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <family>黑体</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+       </property>
+       <property name="text">
+        <string>专辑 </string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="music_artist_Label_2">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>345</y>
+         <width>1161</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <family>黑体</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+       </property>
+       <property name="text">
+        <string>艺术家 </string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="music_title_Label_2">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>320</y>
+         <width>1161</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <family>黑体</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+       </property>
+       <property name="text">
+        <string>标题 </string>
+       </property>
+      </widget>
+      <widget class="QScrollArea" name="lyric_scrollArea">
+       <property name="geometry">
+        <rect>
+         <x>320</x>
+         <y>0</y>
+         <width>860</width>
+         <height>735</height>
+        </rect>
+       </property>
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>400</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <family>黑体</family>
+         <pointsize>14</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">background-color: rgba(0, 0, 0, 0); 
+border: 0px solid rgba(0,0,0,0);</string>
+       </property>
+       <property name="verticalScrollBarPolicy">
+        <enum>Qt::ScrollBarAsNeeded</enum>
+       </property>
+       <property name="horizontalScrollBarPolicy">
+        <enum>Qt::ScrollBarAlwaysOff</enum>
+       </property>
+       <property name="widgetResizable">
+        <bool>false</bool>
+       </property>
+       <widget class="QWidget" name="scrollAreaWidgetContents_2">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>1180</width>
+          <height>705</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true"/>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="Center_Set_Botton">
+     <widget class="QLabel" name="donation_Label">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>216</y>
+        <width>35</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>35</width>
+        <height>20</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>35</width>
+        <height>20</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>12</pointsize>
+       </font>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel
+{
+	background-color:transparent;
+	color:rgb(30,200,150);
+	border-radius:5px;
+}</string>
+      </property>
+      <property name="text">
+       <string>捐款</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="donation_image_Label">
+      <property name="geometry">
+       <rect>
+        <x>45</x>
+        <y>266</y>
+        <width>200</width>
+        <height>200</height>
+       </rect>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>200</width>
+        <height>200</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>200</width>
+        <height>200</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>14</pointsize>
+       </font>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel
+{
+border:2px solid rgb(0,0,0,0);
+background-color:transparent;
+color:rgb(50,50,50);
+border-radius:5px;
+}</string>
+      </property>
+      <property name="lineWidth">
+       <number>0</number>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="pixmap">
+       <pixmap resource="MusicResources.qrc">:/ico/MusicIco/donation image.png</pixmap>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLabel" name="donation_text_Label">
+      <property name="geometry">
+       <rect>
+        <x>45</x>
+        <y>236</y>
+        <width>137</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>30</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>30</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>14</pointsize>
+       </font>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel
+{
+	background-color:transparent;
+	color:rgb(30,200,150);
+	border-radius:5px;
+}</string>
+      </property>
+      <property name="text">
+       <string>请我喝咖啡~☕</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="about_Label_2">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>74</y>
+        <width>35</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>35</width>
+        <height>20</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>35</width>
+        <height>20</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>12</pointsize>
+       </font>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel
+{
+	background-color:transparent;
+	color:rgb(30,200,150);
+	border-radius:5px;
+}</string>
+      </property>
+      <property name="text">
+       <string>关于</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="about_texts_Label_2">
+      <property name="geometry">
+       <rect>
+        <x>51</x>
+        <y>100</y>
+        <width>224</width>
+        <height>108</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>12</pointsize>
+       </font>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel
+{
+	background-color:transparent;
+	color:rgb(30,200,150);
+	border-radius:5px;
+}</string>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ultra Light Music 超轻量音乐&lt;/p&gt;&lt;p&gt;v1.1.5&lt;/p&gt;&lt;p&gt;一款开源的本地音乐播放器&lt;/p&gt;&lt;p&gt;Light Music 分支&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="music_theme_Label">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>35</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>35</width>
+        <height>20</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>35</width>
+        <height>20</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>12</pointsize>
+       </font>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel
+{
+	background-color:transparent;
+	color:rgb(30,200,150);
+	border-radius:5px;
+}</string>
+      </property>
+      <property name="text">
+       <string>主题</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="sun">
+      <property name="geometry">
+       <rect>
+        <x>87</x>
+        <y>36</y>
+        <width>30</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>30</width>
+        <height>30</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>12</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton
+{
+background-color:rgb(30,30,30,0);
+color:rgb(30,200,150);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="icon">
+       <iconset resource="MusicResources.qrc">
+        <normaloff>:/ico/MusicIco/sun.png</normaloff>:/ico/MusicIco/sun.png</iconset>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>25</width>
+        <height>25</height>
+       </size>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="moon">
+      <property name="geometry">
+       <rect>
+        <x>51</x>
+        <y>36</y>
+        <width>30</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>30</width>
+        <height>30</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>黑体</family>
+        <pointsize>12</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton
+{
+background-color:rgb(30,30,30,0);
+color:rgb(30,200,150);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="icon">
+       <iconset resource="MusicResources.qrc">
+        <normaloff>:/ico/MusicIco/moon.png</normaloff>:/ico/MusicIco/moon.png</iconset>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>25</width>
+        <height>25</height>
+       </size>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="Play_Main_Widget" native="true">
+    <property name="geometry">
+     <rect>
+      <x>70</x>
+      <y>735</y>
+      <width>1180</width>
+      <height>65</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>1180</width>
+      <height>65</height>
+     </size>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>16777215</width>
+      <height>65</height>
+     </size>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QWidget
+{
+background-color:rgba(16,16,16)
+} </string>
+    </property>
+    <widget class="QSlider" name="music_Progressbar">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>1180</width>
+       <height>5</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>1180</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>16</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QSlider {
+    background-color: transparent;
+}
+
+/* 滑槽样式 - 细线设计 */
+QSlider::groove:horizontal {
+    height: 4px;
+    background: rgba(30, 200, 150, 0.2);
+    border-radius: 2px;
+}
+/* 加粗的圆形滑块手柄 */
+QSlider::handle:horizontal {
+    background: rgb(30, 200, 150,0);
+    width: 10px;                  /* 加宽手柄 */
+    border-radius: 2px;          /* 完全圆形 */
+}
+
+/* 滑动区域 */
+QSlider::sub-page:horizontal {
+    background: rgba(30, 200, 150, 0.5);
+    height: 4px;
+    border-radius: 2px;
+}
+
+QSlider::add-page:horizontal {
+    background: rgba(30, 200, 150, 0.1);
+    height: 4px;
+    border-radius: 2px;
+}</string>
+     </property>
+     <property name="maximum">
+      <number>100</number>
+     </property>
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="down_Button">
+     <property name="geometry">
+      <rect>
+       <x>1133</x>
+       <y>18</y>
+       <width>30</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>30</width>
+       <height>31</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>12</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton
+{
+background-color:rgb(30,30,30,0);
+color:rgb(30,200,150);
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="icon">
+      <iconset resource="MusicResources.qrc">
+       <normaloff>:/ico/MusicIco/next.png</normaloff>
+       <disabledoff>:/ico/MusicIco/next.png</disabledoff>:/ico/MusicIco/next.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>25</width>
+       <height>25</height>
+      </size>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="up_Button">
+     <property name="geometry">
+      <rect>
+       <x>1052</x>
+       <y>19</y>
+       <width>30</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>30</width>
+       <height>30</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>12</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton
+{
+background-color:rgb(30,30,30,0);
+color:rgb(30,200,150);
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="icon">
+      <iconset resource="MusicResources.qrc">
+       <normaloff>:/ico/MusicIco/previous.png</normaloff>
+       <disabledoff>:/ico/MusicIco/previous.png</disabledoff>:/ico/MusicIco/previous.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>25</width>
+       <height>25</height>
+      </size>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="state_Button">
+     <property name="geometry">
+      <rect>
+       <x>1014</x>
+       <y>19</y>
+       <width>30</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>30</width>
+       <height>30</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>12</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton
+{
+background-color:rgb(30,30,30,0);
+color:rgb(30,200,150);
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="icon">
+      <iconset resource="MusicResources.qrc">
+       <normaloff>:/ico/MusicIco/random play.png</normaloff>
+       <disabledoff>:/ico/MusicIco/random play.png</disabledoff>:/ico/MusicIco/random play.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>24</width>
+       <height>24</height>
+      </size>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="play_Button">
+     <property name="geometry">
+      <rect>
+       <x>1090</x>
+       <y>16</y>
+       <width>35</width>
+       <height>35</height>
+      </rect>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>35</width>
+       <height>35</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>12</pointsize>
+      </font>
+     </property>
+     <property name="layoutDirection">
+      <enum>Qt::LeftToRight</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton
+{
+background-color:rgb(30,30,30,0);
+color:rgb(30,200,150);
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="icon">
+      <iconset theme=":/ico/MusicIco/play.png">
+       <normaloff>MusicIco/play.png</normaloff>
+       <disabledoff>:/ico/MusicIco/play.png</disabledoff>MusicIco/play.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>45</width>
+       <height>45</height>
+      </size>
+     </property>
+    </widget>
+    <widget class="QLabel" name="music_time_1_Label">
+     <property name="geometry">
+      <rect>
+       <x>920</x>
+       <y>25</y>
+       <width>30</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>40</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="layoutDirection">
+      <enum>Qt::LeftToRight</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+     </property>
+     <property name="text">
+      <string>0:00</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="music_time_text_Label">
+     <property name="geometry">
+      <rect>
+       <x>953</x>
+       <y>23</y>
+       <width>10</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>10</width>
+       <height>20</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>10</width>
+       <height>20</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="layoutDirection">
+      <enum>Qt::LeftToRight</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+     </property>
+     <property name="text">
+      <string>/</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="music_time_2_Label">
+     <property name="geometry">
+      <rect>
+       <x>963</x>
+       <y>25</y>
+       <width>30</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>40</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="layoutDirection">
+      <enum>Qt::LeftToRight</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+     </property>
+     <property name="text">
+      <string>0:00</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="music_image_Label">
+     <property name="geometry">
+      <rect>
+       <x>6</x>
+       <y>10</y>
+       <width>50</width>
+       <height>50</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>50</width>
+       <height>50</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>50</width>
+       <height>50</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="scaledContents">
+      <bool>true</bool>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="music_name_Label">
+     <property name="geometry">
+      <rect>
+       <x>62</x>
+       <y>15</y>
+       <width>850</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>17</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="layoutDirection">
+      <enum>Qt::LeftToRight</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="music_lyric_Label">
+     <property name="geometry">
+      <rect>
+       <x>62</x>
+       <y>37</y>
+       <width>850</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>17</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <family>黑体</family>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="layoutDirection">
+      <enum>Qt::LeftToRight</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(30,200,150);
+border-radius:5px;
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QPushButton" name="EXIT_Button">
+    <property name="geometry">
+     <rect>
+      <x>1205</x>
+      <y>0</y>
+      <width>45</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>45</width>
+      <height>30</height>
+     </size>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>45</width>
+      <height>30</height>
+     </size>
+    </property>
+    <property name="font">
+     <font>
+      <family>黑体</family>
+      <pointsize>12</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton
+{
+    background-color: rgb(30, 30, 30, 0);
+    color: rgb(30, 200, 150);
+    border: none;
+}
+QPushButton:hover
+{
+	color: rgb(30, 200, 150);
+    background-color: rgb(250, 180, 160);
+}
+
+QPushButton:pressed
+{
+	color: rgb(30, 200, 150);
+    background-color: rgb(250, 180, 160);
+}
+
+QPushButton:disabled
+{
+	color: rgb(30, 200, 150);
+    background-color: rgb(250, 180, 160);
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="icon">
+     <iconset resource="MusicResources.qrc">
+      <normaloff>:/ico/MusicIco/close.png</normaloff>
+      <disabledoff>:/ico/MusicIco/close.png</disabledoff>:/ico/MusicIco/close.png</iconset>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>16</width>
+      <height>16</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="minimize_Button">
+    <property name="geometry">
+     <rect>
+      <x>1160</x>
+      <y>0</y>
+      <width>45</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>45</width>
+      <height>30</height>
+     </size>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>45</width>
+      <height>30</height>
+     </size>
+    </property>
+    <property name="font">
+     <font>
+      <family>黑体</family>
+      <pointsize>12</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton
+{
+    background-color: rgb(30, 30, 30, 0);
+    color: rgb(30, 200, 150);
+    border: none;
+}
+QPushButton:hover
+{
+    background-color: rgba(30, 200, 150, 0.3);
+}
+
+QPushButton:pressed
+{
+    background-color: rgba(30, 200, 150, 0.3);
+    color: rgb(30, 200, 150);
+}
+QPushButton:disabled
+{
+    background-color: rgba(30, 200, 150, 0.3);
+    color: rgb(30, 200, 150);
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="icon">
+     <iconset resource="MusicResources.qrc">
+      <normaloff>:/ico/MusicIco/minus.png</normaloff>
+      <disabledoff>:/ico/MusicIco/minus.png</disabledoff>:/ico/MusicIco/minus.png</iconset>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>16</width>
+      <height>16</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QWidget" name="Windows_Widget" native="true">
+    <property name="geometry">
+     <rect>
+      <x>70</x>
+      <y>0</y>
+      <width>1090</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+      <horstretch>0</horstretch>
+      <verstretch>0</verstretch>
+     </sizepolicy>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>16777215</width>
+      <height>16777215</height>
+     </size>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QWidget
+{
+background-color:rgba(16,16,16,0)
+} </string>
+    </property>
+   </widget>
+  </widget>
+ </widget>
+ <resources>
+  <include location="MusicResources.qrc"/>
+ </resources>
+ <connections>
+  <connection>
+   <sender>EXIT_Button</sender>
+   <signal>clicked()</signal>
+   <receiver>MusicPlayer</receiver>
+   <slot>close()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>1227</x>
+     <y>14</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>624</x>
+     <y>399</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>minimize_Button</sender>
+   <signal>clicked()</signal>
+   <receiver>MusicPlayer</receiver>
+   <slot>showMinimized()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>1182</x>
+     <y>14</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>624</x>
+     <y>399</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

@@ -1,0 +1,26 @@
+{
+    "User": {
+        "name": "汣",
+        "level": "45",
+        "exp": "1200",
+        "max exp": "10000",
+        "key": "None",
+        "image": "image.png",
+        "date": "2025-08-18",
+        "birthday": "2009-09-25"
+    },
+    "Data": {
+        "pos": "中国 山东省",
+        "active": "2025-12-13",
+        "message board": "我草你妈\n\n我没妈\n\n草你自己的吧"
+    },
+    "Task": {
+        "day1": "2025-12-13",
+        "run": "2025-12-13",
+        "replace": "False",
+        "day sun 2": "1",
+        "day sun 7": "1",
+        "day sun 14": "1",
+        "day sun 30": "15"
+    }
+}

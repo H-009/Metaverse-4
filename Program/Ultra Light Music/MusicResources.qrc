@@ -1,0 +1,19 @@
+<RCC>
+  <qresource prefix="ico">
+    <file>MusicIco/minus.png</file>
+    <file>MusicIco/donation image.png</file>
+    <file>MusicIco/loop play.png</file>
+    <file>MusicIco/random play.png</file>
+    <file>MusicIco/single loop.png</file>
+    <file>MusicIco/details.png</file>
+    <file>MusicIco/home.png</file>
+    <file>MusicIco/set.png</file>
+    <file>MusicIco/close.png</file>
+    <file>MusicIco/next.png</file>
+    <file>MusicIco/moon.png</file>
+    <file>MusicIco/sun.png</file>
+    <file>MusicIco/previous.png</file>
+    <file>MusicIco/stop.png</file>
+    <file>MusicIco/play.png</file>
+  </qresource>
+</RCC>

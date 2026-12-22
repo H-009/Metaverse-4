@@ -1,0 +1,3711 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QWidget" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1390</width>
+    <height>890</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>CC 13</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget
+{
+    background-color:rgb(38,38,38)
+}
+      
+</string>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout_6">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QWidget" name="AP_Widget" native="true">
+     <property name="minimumSize">
+      <size>
+       <width>80</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QWidget
+{
+    background-color:rgb(54,54,54)
+}
+      
+</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_2">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>20</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QWidget" name="widget_8" native="true">
+        <property name="maximumSize">
+         <size>
+          <width>90</width>
+          <height>60</height>
+         </size>
+        </property>
+        <layout class="QHBoxLayout" name="horizontalLayout_5">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>15</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="AP3_Label">
+           <property name="enabled">
+            <bool>true</bool>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>50</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>50</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="font">
+            <font>
+             <family>黑体</family>
+             <pointsize>16</pointsize>
+             <weight>50</weight>
+             <bold>false</bold>
+            </font>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+qproperty-alignment:AlignCenter;
+}</string>
+           </property>
+           <property name="lineWidth">
+            <number>1</number>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::RichText</enum>
+           </property>
+           <property name="pixmap">
+            <pixmap resource="QRC.qrc">:/ico/UI/AP3.png</pixmap>
+           </property>
+           <property name="scaledContents">
+            <bool>true</bool>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="indent">
+            <number>-1</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="Center_Button">
+        <property name="minimumSize">
+         <size>
+          <width>70</width>
+          <height>70</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <family>黑体</family>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:0px
+}
+
+QPushButton:disabled
+{
+background-color:rgb(60,60,60);
+color:rgb(84,84,84);
+}
+QPushButton:hover {	/*鼠标悬浮时*/
+	background-color: rgba(150,150,150,50);
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="QRC.qrc">
+          <normaloff>:/ico/UI/home.png</normaloff>:/ico/UI/home.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+        <property name="checkable">
+         <bool>false</bool>
+        </property>
+        <property name="flat">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="Account_Button">
+        <property name="minimumSize">
+         <size>
+          <width>70</width>
+          <height>70</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <family>黑体</family>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:0px
+}
+
+QPushButton:disabled
+{
+background-color:rgb(60,60,60);
+color:rgb(84,84,84);
+}
+QPushButton:hover {	/*鼠标悬浮时*/
+	background-color: rgba(150,150,150,50);
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="QRC.qrc">
+          <normaloff>:/ico/UI/people.png</normaloff>:/ico/UI/people.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="Set_Button">
+        <property name="minimumSize">
+         <size>
+          <width>70</width>
+          <height>70</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <family>黑体</family>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:0px
+}
+
+QPushButton:disabled
+{
+background-color:rgb(60,60,60);
+color:rgb(84,84,84);
+}
+QPushButton:hover {	/*鼠标悬浮时*/
+	background-color: rgba(150,150,150,50);
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="QRC.qrc">
+          <normaloff>:/ico/UI/setting.png</normaloff>:/ico/UI/setting.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="EXIT_Button">
+        <property name="minimumSize">
+         <size>
+          <width>70</width>
+          <height>70</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <family>黑体</family>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:0px
+}
+
+QPushButton:disabled
+{
+background-color:rgb(60,60,60);
+color:rgb(84,84,84);
+}
+QPushButton:hover {	/*鼠标悬浮时*/
+	background-color: rgba(150,150,150,50);
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="QRC.qrc">
+          <normaloff>:/ico/UI/close2.png</normaloff>:/ico/UI/close2.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="verticalSpacer">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QStackedWidget" name="CC_StackedWidget">
+     <property name="currentIndex">
+      <number>3</number>
+     </property>
+     <widget class="QWidget" name="page_3">
+      <widget class="QWidget" name="implant_Widget" native="true">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>1271</width>
+         <height>901</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QWidget
+{
+    background-color:rgb(38,38,38)
+}
+      
+</string>
+       </property>
+       <widget class="QLabel" name="label">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>1271</width>
+          <height>901</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>黑体</family>
+          <pointsize>26</pointsize>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+qproperty-alignment:AlignCenter;
+}</string>
+        </property>
+        <property name="text">
+         <string>欢迎回来</string>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="page_4">
+      <widget class="QWidget" name="center_Widget" native="true">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>1271</width>
+         <height>890</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QWidget
+{
+    background-color:rgb(38,38,38)
+}
+      
+</string>
+       </property>
+       <widget class="QWidget" name="Program_Widget" native="true">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>290</y>
+          <width>1011</width>
+          <height>291</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QWidget
+{
+border-radius:10px;
+background-color:rgb(54,54,54)
+}</string>
+        </property>
+        <widget class="QWidget" name="Center_Info_Page_Widget" native="true">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>990</width>
+           <height>270</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QWidget
+{
+border-radius:5px;
+background-color:rgb(84,84,84)
+}</string>
+         </property>
+         <widget class="QLabel" name="Program">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>10</y>
+            <width>971</width>
+            <height>41</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>黑体</family>
+            <pointsize>16</pointsize>
+           </font>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+          </property>
+          <property name="text">
+           <string>库</string>
+          </property>
+         </widget>
+        </widget>
+       </widget>
+       <widget class="QWidget" name="run_Widget" native="true">
+        <property name="geometry">
+         <rect>
+          <x>1030</x>
+          <y>0</y>
+          <width>241</width>
+          <height>891</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QWidget
+{
+border-radius:10px;
+background-color:rgb(54,54,54)
+}</string>
+        </property>
+        <widget class="QPushButton" name="run_Button">
+         <property name="geometry">
+          <rect>
+           <x>40</x>
+           <y>700</y>
+           <width>121</width>
+           <height>50</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>黑体</family>
+           <pointsize>14</pointsize>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px}
+
+QPushButton:disabled
+{
+background-color:rgb(60,60,60);
+color:rgb(84,84,84);
+border-radius:5px;
+}
+QPushButton:hover {	/*鼠标悬浮时*/
+	background-color: rgba(150,150,150,50);
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+         </property>
+         <property name="text">
+          <string>运行</string>
+         </property>
+        </widget>
+        <widget class="QWidget" name="verticalLayoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>0</x>
+           <y>70</y>
+           <width>211</width>
+           <height>211</height>
+          </rect>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout">
+          <item>
+           <widget class="QWidget" name="widget" native="true">
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>40</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout">
+             <property name="spacing">
+              <number>0</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="name">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>40</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>16777215</width>
+                 <height>40</height>
+                </size>
+               </property>
+               <property name="font">
+                <font>
+                 <family>黑体</family>
+                 <pointsize>16</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+qproperty-alignment:AlignCenter;
+}</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="widget_6" native="true">
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>40</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_3">
+             <property name="spacing">
+              <number>0</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="version">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>40</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>16777215</width>
+                 <height>40</height>
+                </size>
+               </property>
+               <property name="font">
+                <font>
+                 <family>黑体</family>
+                 <pointsize>16</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+qproperty-alignment:AlignCenter;
+}</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="widget_7" native="true">
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>40</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_4">
+             <property name="spacing">
+              <number>0</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="versionson">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>40</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>16777215</width>
+                 <height>40</height>
+                </size>
+               </property>
+               <property name="font">
+                <font>
+                 <family>黑体</family>
+                 <pointsize>16</pointsize>
+                </font>
+               </property>
+               <property name="layoutDirection">
+                <enum>Qt::LeftToRight</enum>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+qproperty-alignment:AlignCenter;
+}</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="widget_2" native="true">
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>40</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_2">
+             <property name="spacing">
+              <number>0</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="belong">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>40</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>16777215</width>
+                 <height>40</height>
+                </size>
+               </property>
+               <property name="font">
+                <font>
+                 <family>黑体</family>
+                 <pointsize>16</pointsize>
+                </font>
+               </property>
+               <property name="layoutDirection">
+                <enum>Qt::LeftToRight</enum>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+qproperty-alignment:AlignCenter;
+}</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+       <widget class="QWidget" name="Software_Widget" native="true">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>590</y>
+          <width>1011</width>
+          <height>291</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QWidget
+{
+border-radius:10px;
+background-color:rgb(54,54,54)
+}</string>
+        </property>
+        <widget class="QWidget" name="Center_Info_Page_Widget_2" native="true">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>990</width>
+           <height>270</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QWidget
+{
+border-radius:5px;
+background-color:rgb(84,84,84)
+}</string>
+         </property>
+         <widget class="QLabel" name="Software">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>10</y>
+            <width>991</width>
+            <height>41</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>黑体</family>
+            <pointsize>16</pointsize>
+           </font>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+          </property>
+          <property name="text">
+           <string>软件</string>
+          </property>
+         </widget>
+        </widget>
+       </widget>
+       <widget class="QLabel" name="zhong_xin_Label">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>0</y>
+          <width>1021</width>
+          <height>281</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>黑体</family>
+          <pointsize>26</pointsize>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+qproperty-alignment:AlignCenter;
+}</string>
+        </property>
+        <property name="text">
+         <string>中心</string>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="page_5">
+      <widget class="QWidget" name="account_Widget" native="true">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>1271</width>
+         <height>890</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <widget class="QWidget" name="user_Widget" native="true">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>10</y>
+          <width>1220</width>
+          <height>171</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QWidget
+{
+border-radius:10px;
+background-color:rgb(54,54,54)
+}</string>
+        </property>
+        <widget class="QLabel" name="user_image">
+         <property name="geometry">
+          <rect>
+           <x>0</x>
+           <y>0</y>
+           <width>170</width>
+           <height>170</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>黑体</family>
+           <pointsize>16</pointsize>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+qproperty-alignment:AlignCenter;
+}</string>
+         </property>
+         <property name="text">
+          <string>Image</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="user_name">
+         <property name="geometry">
+          <rect>
+           <x>190</x>
+           <y>10</y>
+           <width>1021</width>
+           <height>31</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>黑体</family>
+           <pointsize>16</pointsize>
+          </font>
+         </property>
+         <property name="layoutDirection">
+          <enum>Qt::RightToLeft</enum>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+         </property>
+         <property name="text">
+          <string>Name</string>
+         </property>
+        </widget>
+        <widget class="QProgressBar" name="user_progress">
+         <property name="geometry">
+          <rect>
+           <x>190</x>
+           <y>140</y>
+           <width>1021</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QProgressBar {
+                border: 2px solid grey;
+                border-radius: 5px;
+                text-align: center;
+                color: black;
+                font-size: 16px;
+            }
+            QProgressBar::chunk {
+                background-color: rgb(148,148,148);
+                margin: 0.5px;             /* 进度条已填充部分的外边距 */
+				border-radius: 3px;
+            }</string>
+         </property>
+         <property name="value">
+          <number>24</number>
+         </property>
+        </widget>
+        <widget class="QLabel" name="user_sum">
+         <property name="geometry">
+          <rect>
+           <x>190</x>
+           <y>100</y>
+           <width>1021</width>
+           <height>31</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>黑体</family>
+           <pointsize>16</pointsize>
+          </font>
+         </property>
+         <property name="layoutDirection">
+          <enum>Qt::RightToLeft</enum>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+         </property>
+         <property name="text">
+          <string>0/100</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="user_level">
+         <property name="geometry">
+          <rect>
+           <x>190</x>
+           <y>55</y>
+           <width>1021</width>
+           <height>31</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>黑体</family>
+           <pointsize>16</pointsize>
+          </font>
+         </property>
+         <property name="layoutDirection">
+          <enum>Qt::RightToLeft</enum>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+         </property>
+         <property name="text">
+          <string>Lv.0</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QScrollArea" name="scrollArea">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>190</y>
+          <width>1231</width>
+          <height>731</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>黑体</family>
+          <pointsize>14</pointsize>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QScrollArea {
+    border-radius: 5px; /* 设置QScrollArea的圆角 */
+}
+QScrollBar:vertical {
+    border: none; /*无边框*/
+    background:rgb(255, 255, 255,0.2); /*透明背景*/
+    width:12px; /*宽度*/
+}
+
+QScrollBar::handle:vertical {
+	background: rgba(255, 255, 255,0.2); /*滑块颜色*/
+    min-height: 20px; /*手柄最小高度*/
+    max-height: 20px; /*手柄最大高度*/
+    margin: 0 0px 0 0px; /*无外边框*/
+    border-radius: 6px; /*圆角*/
+}
+QScrollBar::add-line:vertical {
+    height: 0px; /*隐藏增加行*/
+}
+
+QScrollBar::sub-line:vertical {
+    height: 0 px; /*隐藏滚动条轨道*/
+}
+
+QScrollBar::sub-page:vertical {
+    background: rgba(255, 255, 255,0); /*透明滚动条轨道*/
+}
+
+QScrollBar::add-page:vertical {
+    background: rgba(255, 255, 255,0); /*透明增加行*/
+}
+</string>
+        </property>
+        <property name="verticalScrollBarPolicy">
+         <enum>Qt::ScrollBarAsNeeded</enum>
+        </property>
+        <property name="horizontalScrollBarPolicy">
+         <enum>Qt::ScrollBarAlwaysOff</enum>
+        </property>
+        <property name="widgetResizable">
+         <bool>false</bool>
+        </property>
+        <widget class="QWidget" name="scrollAreaWidgetContents">
+         <property name="geometry">
+          <rect>
+           <x>0</x>
+           <y>0</y>
+           <width>1271</width>
+           <height>1200</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QWidget
+{
+border-radius:5px;
+background-color:rgb(38,38,38)
+}</string>
+         </property>
+         <widget class="QWidget" name="widget_4" native="true">
+          <property name="enabled">
+           <bool>true</bool>
+          </property>
+          <property name="geometry">
+           <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>921</width>
+            <height>1161</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QWidget
+{
+border-radius:10px;
+background-color:rgb(54,54,54)
+}</string>
+          </property>
+          <widget class="QWidget" name="Center_Homepage_Page_Widget" native="true">
+           <property name="geometry">
+            <rect>
+             <x>10</x>
+             <y>10</y>
+             <width>901</width>
+             <height>1141</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QWidget
+{
+border-radius:5px;
+background-color:rgb(84,84,84)
+}</string>
+           </property>
+           <widget class="QLabel" name="user_name_2">
+            <property name="geometry">
+             <rect>
+              <x>20</x>
+              <y>20</y>
+              <width>861</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>账号注册时长</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="info_1">
+            <property name="geometry">
+             <rect>
+              <x>50</x>
+              <y>80</y>
+              <width>791</width>
+              <height>71</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>20</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::LeftToRight</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>XXX天</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_4">
+            <property name="geometry">
+             <rect>
+              <x>20</x>
+              <y>170</y>
+              <width>861</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>账号注册日期</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="info_2">
+            <property name="geometry">
+             <rect>
+              <x>50</x>
+              <y>230</y>
+              <width>791</width>
+              <height>71</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>20</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::LeftToRight</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>2025-8-16</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_6">
+            <property name="geometry">
+             <rect>
+              <x>20</x>
+              <y>330</y>
+              <width>861</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>距离您的生日</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="info_3">
+            <property name="geometry">
+             <rect>
+              <x>50</x>
+              <y>390</y>
+              <width>791</width>
+              <height>71</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>20</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::LeftToRight</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>100天</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_8">
+            <property name="geometry">
+             <rect>
+              <x>20</x>
+              <y>480</y>
+              <width>861</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>生日</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="info_4">
+            <property name="geometry">
+             <rect>
+              <x>50</x>
+              <y>540</y>
+              <width>791</width>
+              <height>71</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>20</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::LeftToRight</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>2009-09-25</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_10">
+            <property name="geometry">
+             <rect>
+              <x>20</x>
+              <y>620</y>
+              <width>861</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>星座</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="info_5">
+            <property name="geometry">
+             <rect>
+              <x>50</x>
+              <y>680</y>
+              <width>791</width>
+              <height>71</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>20</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::LeftToRight</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>天秤座</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="info_03">
+            <property name="geometry">
+             <rect>
+              <x>50</x>
+              <y>1090</y>
+              <width>790</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::LeftToRight</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>&quot;根据档案记载 XX天前是您生命的原点坐标&quot;</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="info_02">
+            <property name="geometry">
+             <rect>
+              <x>50</x>
+              <y>1030</y>
+              <width>790</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::LeftToRight</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>最后一次活跃</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="info_01">
+            <property name="geometry">
+             <rect>
+              <x>50</x>
+              <y>970</y>
+              <width>791</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::LeftToRight</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>地理位置</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </widget>
+         </widget>
+         <widget class="QWidget" name="widget_3" native="true">
+          <property name="geometry">
+           <rect>
+            <x>930</x>
+            <y>0</y>
+            <width>280</width>
+            <height>700</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QWidget
+{
+border-radius:10px;
+background-color:rgb(54,54,54)
+}</string>
+          </property>
+          <widget class="QWidget" name="Center_Homepage_Page_Widget_3" native="true">
+           <property name="geometry">
+            <rect>
+             <x>10</x>
+             <y>10</y>
+             <width>261</width>
+             <height>680</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QWidget
+{
+border-radius:5px;
+background-color:rgb(84,84,84)
+}</string>
+           </property>
+           <widget class="QLabel" name="user_name_16">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>10</y>
+              <width>240</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>每日登录</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QPushButton" name="exp_1_1">
+            <property name="enabled">
+             <bool>true</bool>
+            </property>
+            <property name="geometry">
+             <rect>
+              <x>140</x>
+              <y>90</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>14</pointsize>
+             </font>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+QPushButton:disabled
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}</string>
+            </property>
+            <property name="text">
+             <string>领取</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="exp_1">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>90</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>0/1</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_18">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>50</y>
+              <width>240</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>+100 EXP</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_19">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>320</y>
+              <width>240</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>+250 EXP</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QPushButton" name="exp_3_3">
+            <property name="geometry">
+             <rect>
+              <x>140</x>
+              <y>360</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>14</pointsize>
+             </font>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+QPushButton:disabled
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}</string>
+            </property>
+            <property name="text">
+             <string>领取</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="exp_3">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>360</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>0/2</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_21">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>280</y>
+              <width>240</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>连续登录</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_22">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>410</y>
+              <width>240</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>+700 EXP</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="exp_4">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>450</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>0/7</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QPushButton" name="exp_4_4">
+            <property name="geometry">
+             <rect>
+              <x>140</x>
+              <y>450</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>14</pointsize>
+             </font>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+QPushButton:disabled
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}</string>
+            </property>
+            <property name="text">
+             <string>领取</string>
+            </property>
+           </widget>
+           <widget class="QPushButton" name="exp_5_5">
+            <property name="geometry">
+             <rect>
+              <x>140</x>
+              <y>540</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>14</pointsize>
+             </font>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+QPushButton:disabled
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}</string>
+            </property>
+            <property name="text">
+             <string>领取</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="exp_5">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>540</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>0/14</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_25">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>500</y>
+              <width>240</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>+2000 EXP</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QPushButton" name="exp_6_6">
+            <property name="geometry">
+             <rect>
+              <x>140</x>
+              <y>630</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>14</pointsize>
+             </font>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+QPushButton:disabled
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}</string>
+            </property>
+            <property name="text">
+             <string>领取</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_26">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>590</y>
+              <width>240</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>+4000 EXP</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="exp_6">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>630</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>0/30</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_28">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>180</y>
+              <width>240</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>+150 EXP</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QPushButton" name="exp_2_2">
+            <property name="geometry">
+             <rect>
+              <x>140</x>
+              <y>220</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>14</pointsize>
+             </font>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+QPushButton:disabled
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}</string>
+            </property>
+            <property name="text">
+             <string>领取</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="exp_2">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>220</y>
+              <width>100</width>
+              <height>40</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>0/1</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+           <widget class="QLabel" name="user_name_30">
+            <property name="enabled">
+             <bool>true</bool>
+            </property>
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>140</y>
+              <width>240</width>
+              <height>31</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::RightToLeft</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>每日运行</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </widget>
+         </widget>
+         <widget class="QWidget" name="widget_5" native="true">
+          <property name="geometry">
+           <rect>
+            <x>930</x>
+            <y>710</y>
+            <width>280</width>
+            <height>450</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QWidget
+{
+border-radius:10px;
+background-color:rgb(54,54,54)
+}</string>
+          </property>
+          <widget class="QWidget" name="Center_Homepage_Page_Widget_2" native="true">
+           <property name="geometry">
+            <rect>
+             <x>10</x>
+             <y>10</y>
+             <width>261</width>
+             <height>430</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QWidget
+{
+border-radius:5px;
+background-color:rgb(84,84,84)
+}</string>
+           </property>
+           <widget class="QLabel" name="Text">
+            <property name="geometry">
+             <rect>
+              <x>0</x>
+              <y>0</y>
+              <width>260</width>
+              <height>430</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <family>黑体</family>
+              <pointsize>16</pointsize>
+             </font>
+            </property>
+            <property name="layoutDirection">
+             <enum>Qt::LeftToRight</enum>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QLabel
+{
+    color:rgb(148, 148, 148);
+	border-radius:5px
+}
+      
+</string>
+            </property>
+            <property name="text">
+             <string>留言板</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </widget>
+         </widget>
+        </widget>
+       </widget>
+       <zorder>scrollArea</zorder>
+       <zorder>user_Widget</zorder>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="page_6">
+      <layout class="QHBoxLayout" name="horizontalLayout_7">
+       <property name="spacing">
+        <number>0</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QScrollArea" name="scrollArea_2">
+         <property name="font">
+          <font>
+           <family>黑体</family>
+           <pointsize>14</pointsize>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QScrollArea {
+    border-radius: 5px; /* 设置QScrollArea的圆角 */
+}
+QScrollBar:vertical {
+    border: none; /*无边框*/
+    background:rgb(255, 255, 255,0.2); /*透明背景*/
+    width:12px; /*宽度*/
+}
+
+QScrollBar::handle:vertical {
+	background: rgba(255, 255, 255,0.2); /*滑块颜色*/
+    min-height: 20px; /*手柄最小高度*/
+    max-height: 20px; /*手柄最大高度*/
+    margin: 0 0px 0 0px; /*无外边框*/
+    border-radius: 6px; /*圆角*/
+}
+QScrollBar::add-line:vertical {
+    height: 0px; /*隐藏增加行*/
+}
+
+QScrollBar::sub-line:vertical {
+    height: 0 px; /*隐藏滚动条轨道*/
+}
+
+QScrollBar::sub-page:vertical {
+    background: rgba(255, 255, 255,0); /*透明滚动条轨道*/
+}
+
+QScrollBar::add-page:vertical {
+    background: rgba(255, 255, 255,0); /*透明增加行*/
+}
+</string>
+         </property>
+         <property name="verticalScrollBarPolicy">
+          <enum>Qt::ScrollBarAsNeeded</enum>
+         </property>
+         <property name="horizontalScrollBarPolicy">
+          <enum>Qt::ScrollBarAlwaysOff</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="scrollAreaWidgetContents_2">
+          <property name="geometry">
+           <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>1298</width>
+            <height>1250</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QWidget
+{
+border-radius:5px;
+background-color:rgb(84,84,84)
+}</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_4">
+           <item>
+            <widget class="QLabel" name="font_set_Label">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>账户设置</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="user2_Button_2">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>导入账户头像</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="user2_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>更换账户头像</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="user1_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>更换账户名</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="user4_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>注销此账户</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="user3_Button_2">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>修改账户生日</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="font_set_Label_2">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>账户安全</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="key2_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>删除密码</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="key_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>更换密码</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="font_set_Label_3">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>任务与留言板</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="task2_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>设置留言板</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="task_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>重置连续任务进度</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="font_set_Label_4">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>经验与等级</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="exp3_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>重置等级经验进度</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="exp2_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>重置等级</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="exp_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>重置经验</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="font_set_Label_5">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>数据安全与备份</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="data2_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>重置全部数据</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="data_Button_2">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>导入账户数据备份</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="data_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>导出账户数据备份</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="font_set_Label_6">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>库与软件管理</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="library4_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>管理库程序</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="library3_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>管理库</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="library2_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>安装库程序</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="library_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>添加库</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="library6_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>重置库程序</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="library5_Button">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{
+background-color:rgb(84,84,84);
+color:rgb(148,148,148);
+border-radius:5px;
+border: 2px solid rgb(148, 148, 148)
+}
+
+QPushButton::pressed
+{
+background-color:rgb(148,148,148);
+color:rgb(84,84,84)
+}
+</string>
+             </property>
+             <property name="text">
+              <string>重置库</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>关于</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about_10">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>16</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>Artificial Python 1.3 MI</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about_9">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>16</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>AP 1.3</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about_8">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>16</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>平台</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about_7">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>16</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>AP MI</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about_6">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>16</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>引擎</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about_5">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>16</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>v1.3.2</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about_4">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>16</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>版本</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about_3">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>16</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>STD Studio</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about_2">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>16</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>归属</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about_11">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>16</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>扩展支持</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="about_12">
+             <property name="font">
+              <font>
+               <family>黑体</family>
+               <pointsize>16</pointsize>
+              </font>
+             </property>
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel
+{
+background-color:transparent;
+color:rgb(148,148,148);
+border-radius:5px;
+}</string>
+             </property>
+             <property name="text">
+              <string>STD 流引擎</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="QRC.qrc"/>
+ </resources>
+ <connections/>
+</ui>
