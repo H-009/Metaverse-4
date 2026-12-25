@@ -1,42 +1,118 @@
 import ctypes
 import os
 import sys
+from datetime import datetime
 
-from PyQt5 import QtCore
-from PyQt5.QtGui import QIcon, QFont, QPixmap,QColor
-from PyQt5.QtMultimedia import QMediaContent, QMediaPlayer
-from PyQt5.QtMultimediaWidgets import QVideoWidget, QGraphicsVideoItem
+import requests
+from MetaverseSDK.MetaverseTool.Config.JsonConfigPool import JCP
+from MetaverseSDK.MetaverseUI.MCore.MPool.MBasePixmapPool import BPP
+from PyQt5.QtGui import QIcon, QPixmap,QColor
 from PyQt5.QtSvg import QSvgWidget
-from PyQt5.QtWidgets import QApplication, QLabel, QWidget, QVBoxLayout, QPushButton, QHBoxLayout, QSpacerItem, \
-    QSizePolicy, QGraphicsScene, QGraphicsView, QFrame
-from PyQt5.QtCore import Qt, QUrl,QSizeF
-from qfluentwidgets import FluentWindow, setTheme, Theme, FluentIcon, PopUpAniStackedWidget, NavigationItemPosition, \
-    setStyleSheet, TitleLabel, ProgressRing, setThemeColor, SingleDirectionScrollArea, SimpleCardWidget, CardWidget, \
-    GroupHeaderCardWidget, HeaderCardWidget, BodyLabel, ColorDialog, ComboBox, IconWidget, PushButton, CaptionLabel, \
-    StrongBodyLabel, SubtitleLabel, LargeTitleLabel, ToolButton, Pivot, OpacityAniStackedWidget, FlipView, SwitchButton, \
-    InfoBar, InfoBarPosition, Dialog, FlowLayout, TransparentToolButton, RoundMenu, Action
-from qfluentwidgets.multimedia import StandardMediaPlayBar
-from qfluentwidgets.window.stacked_widget import StackedWidget
-
-from MetaverseSDK.MetaverseUI.MEngines import MediaEngineLite, WallpaperEngine
-from MetaverseSDK.MetaverseUI.MWidgets import MAnimatedStackedWidget,MWidget,MAnimatedButton,MHLayout,MVLayout
-from MetaverseSDK.MetaverseTool import Adaptive,File,Dataset
+from PyQt5.QtWidgets import QApplication, QLabel, QVBoxLayout, QHBoxLayout, QSpacerItem, QSizePolicy, QWidget
+from PyQt5.QtCore import Qt
+from qfluentwidgets import FluentWindow, FluentIcon, PopUpAniStackedWidget, NavigationItemPosition, \
+    TitleLabel, ProgressRing, SingleDirectionScrollArea, SimpleCardWidget, \
+    BodyLabel, ComboBox, IconWidget, PushButton, CaptionLabel, StrongBodyLabel, SubtitleLabel, Pivot, \
+    InfoBar, InfoBarPosition, Dialog, FlowLayout, TransparentToolButton, RoundMenu, Action, ToolButton, ImageLabel, \
+    setTheme, Theme
+from MetaverseSDK.MetaverseTool import FilePath
+from MetaverseSDK.MetaverseResource import MetaverseWeatherPNG
 
 class MainUI(FluentWindow):
     def __init__(self):
         super().__init__()
-        self.setCustomBackgroundColor(QColor(242, 242, 242), QColor(25, 33, 42))
+        # 元境根目录
+        self.metaverse_path = FilePath.get_appdata_roaming_path("Metaverse 4")
+        # 用户目录
+        self.user_path = os.path.join(self.metaverse_path,"user")
+        # 配置文件
+        self.config_file = os.path.join(self.metaverse_path,"config.json")
+        # 用户文件
+        self.user_file = os.path.join(self.user_path,"user.json")
 
-        # 初始化数据
-        self.metaverse_path = os.getenv('APPDATA')+"\\STD Studio\\Metaverse 4" # 元境根目录
+        # API密钥
+
+        # 加入池
+        JCP.load(self.user_file)
+
+        # 资源入池
+        BPP.load("Sunny",MetaverseWeatherPNG.Sunny)
+        BPP.load("Night",MetaverseWeatherPNG.Night)
+        BPP.load("Cloudy",MetaverseWeatherPNG.Cloudy)
+        BPP.load("SunnyCloudy",MetaverseWeatherPNG.SunnyCloudy)
+        BPP.load("NightCloudy",MetaverseWeatherPNG.NightCloudy)
+        BPP.load("Overcast",MetaverseWeatherPNG.Overcast)
+        BPP.load("Shower",MetaverseWeatherPNG.Shower)
+        BPP.load("ThunderShower",MetaverseWeatherPNG.ThunderShower)
+        BPP.load("ThunderShowerHail",MetaverseWeatherPNG.ThunderShowerHail)
+        BPP.load("LightRain",MetaverseWeatherPNG.LightRain)
+        BPP.load("ModerateRain",MetaverseWeatherPNG.ModerateRain)
+        BPP.load("HeavyRain",MetaverseWeatherPNG.HeavyRain)
+        BPP.load("Storm",MetaverseWeatherPNG.Storm)
+        BPP.load("HeavyStorm",MetaverseWeatherPNG.HeavyStorm)
+        BPP.load("IceRain",MetaverseWeatherPNG.IceRain)
+        BPP.load("Sleet",MetaverseWeatherPNG.Sleet)
+        BPP.load("SnowFlurry",MetaverseWeatherPNG.SnowFlurry)
+        BPP.load("LightSnow",MetaverseWeatherPNG.LightSnow)
+        BPP.load("ModerateSnow",MetaverseWeatherPNG.ModerateSnow)
+        BPP.load("HeavySnow",MetaverseWeatherPNG.HeavySnow)
+        BPP.load("SnowStorm",MetaverseWeatherPNG.SnowStorm)
+        BPP.load("Dust",MetaverseWeatherPNG.Dust)
+        BPP.load("DustStorm",MetaverseWeatherPNG.DustStorm)
+        BPP.load("Foggy",MetaverseWeatherPNG.Foggy)
+        BPP.load("Haze",MetaverseWeatherPNG.Haze)
+        BPP.load("Windy",MetaverseWeatherPNG.Windy)
+        BPP.load("Hurricane",MetaverseWeatherPNG.Hurricane)
+        BPP.load("Tornado",MetaverseWeatherPNG.Tornado)
+        BPP.load("Cold",MetaverseWeatherPNG.Cold)
+        BPP.load("Unknown",MetaverseWeatherPNG.Unknown)
+
+        # 天气映射表
+        self.weather_map = {
+            "0": "Sunny",
+            "1": "Night",
+            "2": "Sunny",
+            "3": "Night",
+            "4": "Cloudy",
+            "5": "SunnyCloudy",
+            "6": "NightCloudy",
+            "7": "SunnyCloudy",
+            "8": "NightCloudy",
+            "9": "Overcast",
+            "10": "Shower",
+            "11": "ThunderShower",
+            "12": "ThunderShowerHail",
+            "13": "LightRain",
+            "14": "ModerateRain",
+            "15": "HeavyRain",
+            "16": "Storm",
+            "17": "HeavyStorm",
+            "18": "HeavyStorm",
+            "19": "IceRain",
+            "20": "Sleet",
+            "21": "SnowFlurry",
+            "22": "LightSnow",
+            "23": "ModerateSnow",
+            "24": "HeavySnow",
+            "25": "SnowStorm",
+            "26": "Dust",
+            "27": "Dust",
+            "28": "DustStorm",
+            "29": "DustStorm",
+            "30": "Foggy",
+            "31": "Haze",
+            "32": "Windy",
+            "33": "Windy",
+            "34": "Hurricane",
+            "35": "Hurricane",
+            "36": "Tornado",
+            "37": "Cold",
+            "38": "Sunny",
+            "99": "Unknown",
+        }
 
         self.init_window() # 初始化窗口
         self.init_navigationInterface() # 初始化导航栏
-
-        # 更新主页
-        self.update_homepage()
-        # 更新仪表盘
-        self.update_dashboard()
 
     # 初始化窗口
     def init_window(self):
@@ -46,24 +122,19 @@ class MainUI(FluentWindow):
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("元境")
 
         # 系统缩放
-        scaling = Adaptive.system_scaling()
-        if scaling == 1.25: # 缩放1.25
-            proportion_x = 1.2
-            proportion_y = 1.15
-        else: # 其他缩放
-            proportion_x = 1.5
-            proportion_y = 1.45
-        # 窗口等比例大小
-        x,y,w,h = Adaptive.window_size(QApplication.primaryScreen().availableGeometry(),proportion_x,proportion_y)
-        self.setGeometry(x,y,w,h)
+        screen_size = QApplication.primaryScreen().availableGeometry()
+        # 中心坐标
+        h = 1600
+        w = 900
+        x = (screen_size.width() - h) // 2
+        y = (screen_size.height() - w) // 2
+        self.setGeometry(x, y, h, w)  # 窗口大小 还原
 
     # 初始化导航栏
     def init_navigationInterface(self):
-        self.navigationInterface.setExpandWidth(150) # 固定抽屉长度
-
         # 主页
-        self.homepage = MWidget(self)
-        self.homepage.setObjectName("homepage")
+        self.homepage = QWidget(self)
+        self.homepage.setObjectName("Home")
         self.init_homepage()# 初始化主页
         self.addSubInterface(
             self.homepage,
@@ -72,8 +143,8 @@ class MainUI(FluentWindow):
         )
 
         # 仪表盘
-        self.dashboard = MWidget(self)
-        self.dashboard.setObjectName("dashboard")
+        self.dashboard = QWidget(self)
+        self.dashboard.setObjectName("DashBoard")
         self.init_dashboard()  # 初始化仪表盘
         self.addSubInterface(
             self.dashboard,
@@ -82,8 +153,8 @@ class MainUI(FluentWindow):
         )
 
         # 天气
-        self.weather = MWidget(self)
-        self.weather.setObjectName("weather")
+        self.weather = QWidget(self)
+        self.weather.setObjectName("Weather")
         self.init_weather() # 初始化天气
         self.addSubInterface(
             self.weather,
@@ -92,8 +163,8 @@ class MainUI(FluentWindow):
         )
 
         # 库
-        self.library = MWidget(self)
-        self.library.setObjectName("library")
+        self.library = QWidget(self)
+        self.library.setObjectName("Library")
         self.init_library() # 初始化库
         self.addSubInterface(
             self.library,
@@ -101,10 +172,9 @@ class MainUI(FluentWindow):
             "库"
         )
 
-
         # 账户
-        self.accounts = MWidget(self)
-        self.accounts.setObjectName("accounts")
+        self.accounts = QWidget(self)
+        self.accounts.setObjectName("Accounts")
         self.addSubInterface(
             self.accounts,
             "M4.png",
@@ -112,21 +182,9 @@ class MainUI(FluentWindow):
             NavigationItemPosition.BOTTOM
         )
 
-
-        # 工具箱
-        self.toolbox = MWidget(self)
-        self.toolbox.setObjectName("toolbox")
-        self.addSubInterface(
-            self.toolbox,
-            FluentIcon.DEVELOPER_TOOLS,
-            "工具箱",
-            NavigationItemPosition.BOTTOM
-        )
-
-
         # 设置
-        self.setting = MWidget(self)
-        self.setting.setObjectName("setting")
+        self.setting = QWidget(self)
+        self.setting.setObjectName("Setting")
         self.init_setting() # 初始化设置
         self.addSubInterface(
             self.setting,
@@ -135,42 +193,12 @@ class MainUI(FluentWindow):
             position=NavigationItemPosition.BOTTOM
         )
 
-    def resizeEvent(self, event):
-        super().resizeEvent(event)
-        # 获取视图当前的可视区域大小
-        view_size = self.Wallpaper_View.viewport().size()
-        # 设置视频项大小与视图一致
-        self.Wallpaper_Engine.setSize(QSizeF(view_size.width(), view_size.height()))
-
     # 初始化主页
     def init_homepage(self):
-        # 嵌入垂直布局
-        self.homepage_vlayout = MVLayout(self.homepage)
-
-        self.Wallpaper_Engine = QGraphicsVideoItem() # 壁纸引擎
-
-
-        # 壁纸场景
-        self.Wallpaper_Scene = QGraphicsScene()
-        # 将视频项添加到场景中
-        self.Wallpaper_Scene.addItem(self.Wallpaper_Engine)
-
-        # 壁纸视图
-        self.Wallpaper_View = QGraphicsView(self.Wallpaper_Scene)
-        self.Wallpaper_View.setFrameShape(QFrame.NoFrame)  # 去掉边框
-        self.Wallpaper_View.viewport().setAutoFillBackground(False) # 透明化
-
-        # 将视图添加到布局中
-        self.homepage_vlayout.addWidget(self.Wallpaper_View)
-        layout = MVLayout() #  壁纸引擎之上布局
-
-        # 创建播放器
-        self.player = QMediaPlayer()
-
-        self.Wallpaper_View.setLayout(layout)
+        layout = QVBoxLayout(self.homepage) # 布局
 
         layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
-        self.welcome_label = TitleLabel()
+        self.welcome_label = TitleLabel(f"欢迎,")
         self.text_label = BodyLabel("欢迎回到元境")
         self.text_label.setAlignment(Qt.AlignCenter)
         self.welcome_label.setAlignment(Qt.AlignCenter)
@@ -179,12 +207,10 @@ class MainUI(FluentWindow):
         layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
 
 
-
-
     # 初始化仪表盘
     def init_dashboard(self):
         # 嵌入垂直布局
-        self.dashboard_vlayout = MVLayout(self.dashboard)
+        self.dashboard_vlayout = QVBoxLayout(self.dashboard)
 
         self.progress_ring1 = ProgressRing()
         self.progress_ring1.setTextVisible(True)
@@ -196,16 +222,9 @@ class MainUI(FluentWindow):
         self.progress_ring.setFixedSize(150, 150)
         self.dashboard_vlayout.addWidget(self.progress_ring)
 
-    # 更新仪表盘
-    def update_dashboard(self):
         self.progress_ring1.setValue(100)
 
         self.progress_ring.setValue(75)
-
-    # 更新主页
-    def update_homepage(self):
-        self.welcome_label.setText(f"欢迎,")
-
 
     # 初始化天气
     def init_weather(self):
@@ -217,8 +236,8 @@ class MainUI(FluentWindow):
             weather_today_card_layout.setSpacing(10)
             weather_today_card_layout.setContentsMargins(20, 10, 20, 10)
             weather_today_card.setLayout(weather_today_card_layout)
-            self.weather_today_image_label = QSvgWidget("0@1x.svg")  # 天气图标
-            self.weather_today_image_label.setFixedSize(60, 60)
+            self.weather_today_image_label = ImageLabel(BPP.get("Unknown"))  # 天气图标
+            self.weather_today_image_label.scaledToHeight(60)
             weather_today_card_layout.addWidget(self.weather_today_image_label)
             self.weather_city_label = TitleLabel("临沂")  # 城市文本
             weather_today_card_layout.addWidget(self.weather_city_label)
@@ -229,6 +248,10 @@ class MainUI(FluentWindow):
             weather_today_card_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
             update_layout = QVBoxLayout()  # 更新文本布局
             update_layout.setSpacing(0)
+            self.weather_Last_update_button = ToolButton(FluentIcon.SYNC)
+            self.weather_Last_update_button.setFixedSize(35,30)
+            self.weather_Last_update_button.clicked.connect(self.update_weather)
+            update_layout.addWidget(self.weather_Last_update_button,alignment=Qt.AlignRight)
             self.weather_Last_update_text_label = BodyLabel("最后更新")  # 最后更新文本
             self.weather_Last_update_text_label.setFixedHeight(20)
             self.weather_Last_update_time_label = BodyLabel("15:17")  # 最后更新时间
@@ -250,11 +273,11 @@ class MainUI(FluentWindow):
             layout_1 = QHBoxLayout()
             main_layout.addLayout(layout_1)
             self.weather_future_card_1.setLayout(main_layout)
-            self.weather_future_image_label_1_1 = QLabel()  # 白天天气图标
-            self.weather_future_image_label_1_1.setPixmap(QPixmap("0@1x.png"))
+            self.weather_future_image_label_1_1 = ImageLabel(BPP.get("Unknown"))  # 白天天气图标
+            self.weather_future_image_label_1_1.scaledToHeight(60)
             layout_1.addWidget(self.weather_future_image_label_1_1)
-            self.weather_future_image_label_1_2 = QLabel()  # 黑天天气图标
-            self.weather_future_image_label_1_2.setPixmap(QPixmap("1@1x.png"))
+            self.weather_future_image_label_1_2 = ImageLabel(BPP.get("Unknown"))  # 黑天天气图标
+            self.weather_future_image_label_1_2.scaledToHeight(60)
             layout_1.addWidget(self.weather_future_image_label_1_2)
             layout_temperature = QVBoxLayout()
             self.max_temperature_1 = BodyLabel("10℃")  # 最高气温
@@ -274,11 +297,11 @@ class MainUI(FluentWindow):
             layout_2 = QHBoxLayout()
             main_layout.addLayout(layout_2)
             self.weather_future_card_2.setLayout(main_layout)
-            self.weather_future_image_label_2_1 = QLabel()  # 白天天气图标
-            self.weather_future_image_label_2_1.setPixmap(QPixmap("5@1x.png"))
+            self.weather_future_image_label_2_1 = ImageLabel(BPP.get("Unknown"))  # 白天天气图标
+            self.weather_future_image_label_2_1.scaledToHeight(60)
             layout_2.addWidget(self.weather_future_image_label_2_1)
-            self.weather_future_image_label_2_2 = QLabel()  # 黑天天气图标
-            self.weather_future_image_label_2_2.setPixmap(QPixmap("8@1x.png"))
+            self.weather_future_image_label_2_2 = ImageLabel(BPP.get("Unknown"))  # 黑天天气图标
+            self.weather_future_image_label_2_2.scaledToHeight(60)
             layout_2.addWidget(self.weather_future_image_label_2_2)
             layout_temperature = QVBoxLayout()
             self.max_temperature_2 = BodyLabel("7℃")  # 最高气温
@@ -298,11 +321,11 @@ class MainUI(FluentWindow):
             layout_3 = QHBoxLayout()
             main_layout.addLayout(layout_3)
             self.weather_future_card_3.setLayout(main_layout)
-            self.weather_future_image_label_3_1 = QLabel()  # 白天天气图标
-            self.weather_future_image_label_3_1.setPixmap(QPixmap("10@1x.png"))
+            self.weather_future_image_label_3_1 = ImageLabel(BPP.get("Unknown"))  # 白天天气图标
+            self.weather_future_image_label_3_1.scaledToHeight(60)
             layout_3.addWidget(self.weather_future_image_label_3_1)
-            self.weather_future_image_label_3_2 = QLabel()  # 黑天天气图标
-            self.weather_future_image_label_3_2.setPixmap(QPixmap("13@1x.png"))
+            self.weather_future_image_label_3_2 = ImageLabel(BPP.get("Unknown"))  # 黑天天气图标
+            self.weather_future_image_label_3_2.scaledToHeight(60)
             layout_3.addWidget(self.weather_future_image_label_3_2)
             layout_temperature = QVBoxLayout()
             self.max_temperature_3 = BodyLabel("0℃")  # 最高气温
@@ -326,17 +349,14 @@ class MainUI(FluentWindow):
             details_layout.addWidget(SubtitleLabel("天气详情"))  # 详情文本
             self.details_pivot = Pivot()
             self.details_pivot.setFixedWidth(100)
-            self.details_pivot.addItem(routeKey="today", text="今天",
-                                       onClick=lambda: self.details_stackedwidget.setCurrentIndex(0))
-            self.details_pivot.addItem(routeKey="tomorrow", text="明天",
-                                       onClick=lambda: self.details_stackedwidget.setCurrentIndex(1))
-            self.details_pivot.addItem(routeKey="dayaftertomorrow", text="后天",
-                                       onClick=lambda: self.details_stackedwidget.setCurrentIndex(2))
+            self.details_pivot.addItem(routeKey="today", text="今天",onClick=lambda: self.details_stackedwidget.setCurrentIndex(0))
+            self.details_pivot.addItem(routeKey="tomorrow", text="明天",onClick=lambda: self.details_stackedwidget.setCurrentIndex(1))
+            self.details_pivot.addItem(routeKey="dayaftertomorrow", text="后天",onClick=lambda: self.details_stackedwidget.setCurrentIndex(2))
             self.details_pivot.setCurrentItem("today")  # 默认页
             details_layout.addWidget(self.details_pivot)  # 顶部导航栏
             self.details_stackedwidget = PopUpAniStackedWidget()
             # 详情界面1
-            self.details_widget_1 = MWidget()
+            self.details_widget_1 = QWidget()
             self.details_layout_1 = QHBoxLayout()
             self.details_widget_1.setLayout(self.details_layout_1)
             precipitation_card_1 = SimpleCardWidget()  # 降水卡片1
@@ -384,7 +404,7 @@ class MainUI(FluentWindow):
             self.details_layout_1.addWidget(humidity_card_1)
             self.details_stackedwidget.addWidget(self.details_widget_1)
             # 详情界面2
-            self.details_widget_2 = MWidget()
+            self.details_widget_2 = QWidget()
             self.details_layout_2 = QHBoxLayout()
             self.details_widget_2.setLayout(self.details_layout_2)
             precipitation_card_2 = SimpleCardWidget()  # 降水卡片1
@@ -432,7 +452,7 @@ class MainUI(FluentWindow):
             self.details_layout_2.addWidget(humidity_card_2)
             self.details_stackedwidget.addWidget(self.details_widget_2)
             # 详情界面3
-            self.details_widget_3 = MWidget()
+            self.details_widget_3 = QWidget()
             self.details_layout_3 = QHBoxLayout()
             self.details_widget_3.setLayout(self.details_layout_3)
             precipitation_card_3 = SimpleCardWidget()  # 降水卡片1
@@ -488,7 +508,7 @@ class MainUI(FluentWindow):
             # 第一天
             def day_1():
                 # 第一天
-                life_widget = MWidget()
+                life_widget = QWidget()
                 life_layout = QVBoxLayout()
                 life_widget.setLayout(life_layout)
                 # 空调开启卡片
@@ -498,7 +518,7 @@ class MainUI(FluentWindow):
                 air_conditioning_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.air_conditioning_title_1 = BodyLabel("开启制暖空调")
                 air_conditioning_layout.addWidget(self.air_conditioning_title_1)
-                self.air_conditioning_text_1 = BodyLabel("您将感到有些冷，可以适当开启制暖空调调节室内温度，以免着凉感冒。")
+                self.air_conditioning_text_1 = BodyLabel("暂缺")
                 air_conditioning_layout.addWidget(self.air_conditioning_text_1)
                 air_conditioning_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 air_conditioning_card.setLayout(air_conditioning_layout)
@@ -510,7 +530,7 @@ class MainUI(FluentWindow):
                 air_pollution_diffusion_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.air_pollution_diffusion_conditions_title_1 = BodyLabel("良")
                 air_pollution_diffusion_conditions_layout.addWidget(self.air_pollution_diffusion_conditions_title_1)
-                self.air_pollution_diffusion_conditions_text_1 = BodyLabel("气象条件有利于空气污染物稀释、扩散和清除，可在室外正常活动。")
+                self.air_pollution_diffusion_conditions_text_1 = BodyLabel("暂缺")
                 air_pollution_diffusion_conditions_layout.addWidget(self.air_pollution_diffusion_conditions_text_1)
                 air_pollution_diffusion_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 air_pollution_diffusion_conditions_card.setLayout(air_pollution_diffusion_conditions_layout)
@@ -522,7 +542,7 @@ class MainUI(FluentWindow):
                 dry_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.dry_title_1 = BodyLabel("不宜")
                 dry_layout.addWidget(self.dry_title_1)
-                self.dry_text_1 = BodyLabel("有降水，不适宜晾晒。若需要晾晒，请在室内准备出充足的空间。")
+                self.dry_text_1 = BodyLabel("暂缺")
                 dry_layout.addWidget(self.dry_text_1)
                 dry_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 dry_card.setLayout(dry_layout)
@@ -534,7 +554,7 @@ class MainUI(FluentWindow):
                 allergies_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.allergies_title_1 = BodyLabel("极不易发")
                 allergies_layout.addWidget(self.allergies_title_1)
-                self.allergies_text_1 = BodyLabel("天气条件极不易诱发过敏，有降水，出行注意携带雨具。")
+                self.allergies_text_1 = BodyLabel("暂缺")
                 allergies_layout.addWidget(self.allergies_text_1)
                 allergies_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 allergies_card.setLayout(allergies_layout)
@@ -546,7 +566,7 @@ class MainUI(FluentWindow):
                 beer_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.beer_title_1 = BodyLabel("不适宜")
                 beer_layout.addWidget(self.beer_title_1)
-                self.beer_text_1 = BodyLabel("寒冷的天气可能会减弱啤酒对您的诱惑，可少量饮用常温啤酒。")
+                self.beer_text_1 = BodyLabel("暂缺")
                 beer_layout.addWidget(self.beer_text_1)
                 beer_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 beer_card.setLayout(beer_layout)
@@ -558,7 +578,7 @@ class MainUI(FluentWindow):
                 boating_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.boating_title_1 = BodyLabel("不适宜")
                 boating_layout.addWidget(self.boating_title_1)
-                self.boating_text_1 = BodyLabel("白天天气寒冷，不适宜划船。")
+                self.boating_text_1 = BodyLabel("暂缺")
                 boating_layout.addWidget(self.boating_text_1)
                 boating_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 boating_card.setLayout(boating_layout)
@@ -570,8 +590,7 @@ class MainUI(FluentWindow):
                 car_wash_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.car_wash_title_1 = BodyLabel("不宜")
                 car_wash_layout.addWidget(self.car_wash_title_1)
-                self.car_wash_text_1 = BodyLabel(
-                    "不宜洗车，未来24小时内有雨，如果在此期间洗车，雨水和路上的泥水可能会再次弄脏您的爱车。")
+                self.car_wash_text_1 = BodyLabel("暂缺")
                 car_wash_layout.addWidget(self.car_wash_text_1)
                 car_wash_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 car_wash_card.setLayout(car_wash_layout)
@@ -583,7 +602,7 @@ class MainUI(FluentWindow):
                 comfort_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.comfort_title_1 = BodyLabel("较不舒适")
                 comfort_layout.addWidget(self.comfort_title_1)
-                self.comfort_text_1 = BodyLabel("白天会有降雨发生，且天气较凉，您会感觉偏冷，不太舒适，请注意添加衣物。")
+                self.comfort_text_1 = BodyLabel("暂缺")
                 comfort_layout.addWidget(self.comfort_text_1)
                 comfort_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 comfort_card.setLayout(comfort_layout)
@@ -595,8 +614,7 @@ class MainUI(FluentWindow):
                 dressing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.dressing_title_1 = BodyLabel("冷")
                 dressing_layout.addWidget(self.dressing_title_1)
-                self.dressing_text_1 = BodyLabel(
-                    "天气冷，建议着棉服、羽绒服、皮夹克加羊毛衫等冬季服装。年老体弱者宜着厚棉衣、冬大衣或厚羽绒服。")
+                self.dressing_text_1 = BodyLabel("暂缺")
                 dressing_layout.addWidget(self.dressing_text_1)
                 dressing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 dressing_card.setLayout(dressing_layout)
@@ -608,7 +626,7 @@ class MainUI(FluentWindow):
                 fishing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.fishing_title_1 = BodyLabel("不宜")
                 fishing_layout.addWidget(self.fishing_title_1)
-                self.fishing_text_1 = BodyLabel("天气冷，不适合垂钓。")
+                self.fishing_text_1 = BodyLabel("暂缺")
                 fishing_layout.addWidget(self.fishing_text_1)
                 fishing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 fishing_card.setLayout(fishing_layout)
@@ -620,7 +638,7 @@ class MainUI(FluentWindow):
                 cold_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.cold_title_1 = BodyLabel("易发")
                 cold_layout.addWidget(self.cold_title_1)
-                self.cold_text_1 = BodyLabel("昼夜温差很大，易发生感冒，请注意适当增减衣服，加强自我防护避免感冒。")
+                self.cold_text_1 = BodyLabel("暂缺")
                 cold_layout.addWidget(self.cold_text_1)
                 cold_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 cold_card.setLayout(cold_layout)
@@ -632,7 +650,7 @@ class MainUI(FluentWindow):
                 fly_kite_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.fly_kite_title_1 = BodyLabel("不宜")
                 fly_kite_layout.addWidget(self.fly_kite_title_1)
-                self.fly_kite_text_1 = BodyLabel("天气不好，不适宜放风筝。")
+                self.fly_kite_text_1 = BodyLabel("暂缺")
                 fly_kite_layout.addWidget(self.fly_kite_text_1)
                 fly_kite_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 fly_kite_card.setLayout(fly_kite_layout)
@@ -644,7 +662,7 @@ class MainUI(FluentWindow):
                 makeup_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.makeup_title_1 = BodyLabel("保湿")
                 makeup_layout.addWidget(self.makeup_title_1)
-                self.makeup_text_1 = BodyLabel("天气寒冷，请用滋润保湿型化妆品，少扑粉，使用润唇膏后再抹口红。")
+                self.makeup_text_1 = BodyLabel("暂缺")
                 makeup_layout.addWidget(self.makeup_text_1)
                 makeup_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 makeup_card.setLayout(makeup_layout)
@@ -656,8 +674,7 @@ class MainUI(FluentWindow):
                 mood_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.mood_title_1 = BodyLabel("差")
                 mood_layout.addWidget(self.mood_title_1)
-                self.mood_text_1 = BodyLabel(
-                    "天气阴冷有降水，湿嗒塔的环境让人的心情难以开朗，此时呆在暖和的房子里，可以感受到暖暖的温馨在周围的空气里漾开来。")
+                self.mood_text_1 = BodyLabel("暂缺")
                 mood_layout.addWidget(self.mood_text_1)
                 mood_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 mood_card.setLayout(mood_layout)
@@ -669,8 +686,7 @@ class MainUI(FluentWindow):
                 morning_exercise_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.morning_exercise_title_1 = BodyLabel("不宜")
                 morning_exercise_layout.addWidget(self.morning_exercise_title_1)
-                self.morning_exercise_text_1 = BodyLabel(
-                    "有降水，且早晨天气寒冷，请尽量避免户外晨练，若坚持晨练请带上雨具并注意保暖防冻。")
+                self.morning_exercise_text_1 = BodyLabel("暂缺")
                 morning_exercise_layout.addWidget(self.morning_exercise_text_1)
                 morning_exercise_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 morning_exercise_card.setLayout(morning_exercise_layout)
@@ -682,7 +698,7 @@ class MainUI(FluentWindow):
                 road_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.road_conditions_title_1 = BodyLabel("潮湿")
                 road_conditions_layout.addWidget(self.road_conditions_title_1)
-                self.road_conditions_text_1 = BodyLabel("有降水，路面潮湿，车辆易打滑，请小心驾驶。")
+                self.road_conditions_text_1 = BodyLabel("暂缺")
                 road_conditions_layout.addWidget(self.road_conditions_text_1)
                 road_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 road_conditions_card.setLayout(road_conditions_layout)
@@ -694,8 +710,7 @@ class MainUI(FluentWindow):
                 shopping_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.shopping_title_1 = BodyLabel("较适宜")
                 shopping_layout.addWidget(self.shopping_title_1)
-                self.shopping_text_1 = BodyLabel(
-                    "虽有降水，但还是较适宜逛街的，不过要记得带上雨具，还要穿暖和一点，别着凉了。")
+                self.shopping_text_1 = BodyLabel("暂缺")
                 shopping_layout.addWidget(self.shopping_text_1)
                 shopping_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 shopping_card.setLayout(shopping_layout)
@@ -707,8 +722,7 @@ class MainUI(FluentWindow):
                 movement_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.movement_title_1 = BodyLabel("较不宜")
                 movement_layout.addWidget(self.movement_title_1)
-                self.movement_text_1 = BodyLabel(
-                    "有降水，推荐您在室内进行低强度运动；若坚持户外运动，须注意保暖，做好准备活动，携带雨具。")
+                self.movement_text_1 = BodyLabel("暂缺")
                 movement_layout.addWidget(self.movement_text_1)
                 movement_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 movement_card.setLayout(movement_layout)
@@ -720,7 +734,7 @@ class MainUI(FluentWindow):
                 sun_protection_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.sun_protection_title_1 = BodyLabel("弱")
                 sun_protection_layout.addWidget(self.sun_protection_title_1)
-                self.sun_protection_text_1 = BodyLabel("属弱紫外辐射天气，长期在户外，建议涂擦SPF在8-12之间的防晒护肤品。")
+                self.sun_protection_text_1 = BodyLabel("暂缺")
                 sun_protection_layout.addWidget(self.sun_protection_text_1)
                 sun_protection_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 sun_protection_card.setLayout(sun_protection_layout)
@@ -732,8 +746,7 @@ class MainUI(FluentWindow):
                 transportation_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.transportation_title_1 = BodyLabel("较好")
                 transportation_layout.addWidget(self.transportation_title_1)
-                self.transportation_text_1 = BodyLabel(
-                    "有降水，能见度不太好且路面潮湿，不适宜高速行驶，司机应更加集中注意力，小心驾驶。")
+                self.transportation_text_1 = BodyLabel("暂缺")
                 transportation_layout.addWidget(self.transportation_text_1)
                 transportation_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 transportation_card.setLayout(transportation_layout)
@@ -745,8 +758,7 @@ class MainUI(FluentWindow):
                 umbrella_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.umbrella_title_1 = BodyLabel("带伞")
                 umbrella_layout.addWidget(self.umbrella_title_1)
-                self.umbrella_text_1 = BodyLabel(
-                    "有降水，请带上雨伞，如果你喜欢雨中漫步，享受大自然给予的温馨和快乐，在短时间外出可收起雨伞。")
+                self.umbrella_text_1 = BodyLabel("暂缺")
                 umbrella_layout.addWidget(self.umbrella_text_1)
                 umbrella_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 umbrella_card.setLayout(umbrella_layout)
@@ -758,8 +770,7 @@ class MainUI(FluentWindow):
                 uv_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.uv_title_1 = BodyLabel("最弱")
                 uv_layout.addWidget(self.uv_title_1)
-                self.uv_text_1 = BodyLabel(
-                    "属弱紫外线辐射天气，无需特别防护。若长期在户外，建议涂擦SPF在8-12之间的防晒护肤品。")
+                self.uv_text_1 = BodyLabel("暂缺")
                 uv_layout.addWidget(self.uv_text_1)
                 uv_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 uv_card.setLayout(uv_layout)
@@ -769,7 +780,7 @@ class MainUI(FluentWindow):
             # 第二天
             def day_2():
                 # 第一天
-                life_widget = MWidget()
+                life_widget = QWidget()
                 life_layout = QVBoxLayout()
                 life_widget.setLayout(life_layout)
                 # 空调开启卡片
@@ -779,7 +790,7 @@ class MainUI(FluentWindow):
                 air_conditioning_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.air_conditioning_title_2 = BodyLabel("较少开启")
                 air_conditioning_layout.addWidget(self.air_conditioning_title_2)
-                self.air_conditioning_text_2 = BodyLabel("您将感到很舒适，一般不需要开启空调。")
+                self.air_conditioning_text_2 = BodyLabel("暂缺")
                 air_conditioning_layout.addWidget(self.air_conditioning_text_2)
                 air_conditioning_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 air_conditioning_card.setLayout(air_conditioning_layout)
@@ -791,7 +802,7 @@ class MainUI(FluentWindow):
                 air_pollution_diffusion_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.air_pollution_diffusion_conditions_title_2 = BodyLabel("中")
                 air_pollution_diffusion_conditions_layout.addWidget(self.air_pollution_diffusion_conditions_title_2)
-                self.air_pollution_diffusion_conditions_text_2 = BodyLabel("气象条件对空气污染物稀释、扩散和清除无明显影响，易感人群应适当减少室外活动时间")
+                self.air_pollution_diffusion_conditions_text_2 = BodyLabel("暂缺")
                 air_pollution_diffusion_conditions_layout.addWidget(self.air_pollution_diffusion_conditions_text_2)
                 air_pollution_diffusion_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 air_pollution_diffusion_conditions_card.setLayout(air_pollution_diffusion_conditions_layout)
@@ -803,7 +814,7 @@ class MainUI(FluentWindow):
                 dry_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.dry_title_2 = BodyLabel("基本适宜")
                 dry_layout.addWidget(self.dry_title_2)
-                self.dry_text_2 = BodyLabel("天气不错，午后温暖的阳光仍能满足你驱潮消霉杀菌的晾晒需求。")
+                self.dry_text_2 = BodyLabel("暂缺")
                 dry_layout.addWidget(self.dry_text_2)
                 dry_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 dry_card.setLayout(dry_layout)
@@ -815,7 +826,7 @@ class MainUI(FluentWindow):
                 allergies_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.allergies_title_2 = BodyLabel("极不易发")
                 allergies_layout.addWidget(self.allergies_title_2)
-                self.allergies_text_2 = BodyLabel("天气条件极不易诱发过敏，可放心外出，享受生活。")
+                self.allergies_text_2 = BodyLabel("暂缺")
                 allergies_layout.addWidget(self.allergies_text_2)
                 allergies_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 allergies_card.setLayout(allergies_layout)
@@ -827,7 +838,7 @@ class MainUI(FluentWindow):
                 beer_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.beer_title_2 = BodyLabel("较不适宜")
                 beer_layout.addWidget(self.beer_title_2)
-                self.beer_text_2 = BodyLabel("您将会感到有些凉意，建议饮用常温啤酒，并少量饮用为好。")
+                self.beer_text_2 = BodyLabel("暂缺")
                 beer_layout.addWidget(self.beer_text_2)
                 beer_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 beer_card.setLayout(beer_layout)
@@ -839,7 +850,7 @@ class MainUI(FluentWindow):
                 boating_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.boating_title_2 = BodyLabel("较适宜")
                 boating_layout.addWidget(self.boating_title_2)
-                self.boating_text_2 = BodyLabel("白天较适宜划船，但气温稍低，请注意加衣，小心着凉。")
+                self.boating_text_2 = BodyLabel("暂缺")
                 boating_layout.addWidget(self.boating_text_2)
                 boating_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 boating_card.setLayout(boating_layout)
@@ -851,7 +862,7 @@ class MainUI(FluentWindow):
                 car_wash_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.car_wash_title_2 = BodyLabel("较适宜")
                 car_wash_layout.addWidget(self.car_wash_title_2)
-                self.car_wash_text_2 = BodyLabel("较适宜洗车，未来一天无雨，风力较小，擦洗一新的汽车至少能保持一天。")
+                self.car_wash_text_2 = BodyLabel("暂缺")
                 car_wash_layout.addWidget(self.car_wash_text_2)
                 car_wash_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 car_wash_card.setLayout(car_wash_layout)
@@ -863,7 +874,7 @@ class MainUI(FluentWindow):
                 comfort_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.comfort_title_2 = BodyLabel("较舒适")
                 comfort_layout.addWidget(self.comfort_title_2)
-                self.comfort_text_2 = BodyLabel("白天虽然天气晴好，但早晚会感觉偏凉，午后舒适、宜人。")
+                self.comfort_text_2 = BodyLabel("暂缺")
                 comfort_layout.addWidget(self.comfort_text_2)
                 comfort_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 comfort_card.setLayout(comfort_layout)
@@ -875,7 +886,7 @@ class MainUI(FluentWindow):
                 dressing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.dressing_title_2 = BodyLabel("较冷")
                 dressing_layout.addWidget(self.dressing_title_2)
-                self.dressing_text_2 = BodyLabel("建议着厚外套加毛衣等服装。年老体弱者宜着大衣、呢外套加羊毛衫。")
+                self.dressing_text_2 = BodyLabel("暂缺")
                 dressing_layout.addWidget(self.dressing_text_2)
                 dressing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 dressing_card.setLayout(dressing_layout)
@@ -887,7 +898,7 @@ class MainUI(FluentWindow):
                 fishing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.fishing_title_2 = BodyLabel("较适宜")
                 fishing_layout.addWidget(self.fishing_title_2)
-                self.fishing_text_2 = BodyLabel("较适合垂钓，但天气稍凉，会对垂钓产生一定的影响。")
+                self.fishing_text_2 = BodyLabel("暂缺")
                 fishing_layout.addWidget(self.fishing_text_2)
                 fishing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 fishing_card.setLayout(fishing_layout)
@@ -899,7 +910,7 @@ class MainUI(FluentWindow):
                 cold_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.cold_title_2 = BodyLabel("较易发")
                 cold_layout.addWidget(self.cold_title_2)
-                self.cold_text_2 = BodyLabel("天气较凉，较易发生感冒，请适当增加衣服。体质较弱的朋友尤其应该注意防护。")
+                self.cold_text_2 = BodyLabel("暂缺")
                 cold_layout.addWidget(self.cold_text_2)
                 cold_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 cold_card.setLayout(cold_layout)
@@ -911,7 +922,7 @@ class MainUI(FluentWindow):
                 fly_kite_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.fly_kite_title_2 = BodyLabel("较适宜")
                 fly_kite_layout.addWidget(self.fly_kite_title_2)
-                self.fly_kite_text_2 = BodyLabel("天气不错，但风略小，选择合适的地点，还是较适宜放风筝的。")
+                self.fly_kite_text_2 = BodyLabel("暂缺")
                 fly_kite_layout.addWidget(self.fly_kite_text_2)
                 fly_kite_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 fly_kite_card.setLayout(fly_kite_layout)
@@ -923,7 +934,7 @@ class MainUI(FluentWindow):
                 makeup_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.makeup_title_2 = BodyLabel("保湿防晒")
                 makeup_layout.addWidget(self.makeup_title_2)
-                self.makeup_text_2 = BodyLabel("天气寒冷，请用滋润保湿型化妆品，少扑粉，使用润唇膏后再抹口红。")
+                self.makeup_text_2 = BodyLabel("暂缺")
                 makeup_layout.addWidget(self.makeup_text_2)
                 makeup_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 makeup_card.setLayout(makeup_layout)
@@ -935,7 +946,7 @@ class MainUI(FluentWindow):
                 mood_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.mood_title_2 = BodyLabel("好")
                 mood_layout.addWidget(self.mood_title_2)
-                self.mood_text_2 = BodyLabel("天气较好，空气温润，和风飘飘，美好的天气会带来一天接踵而来的好心情。")
+                self.mood_text_2 = BodyLabel("暂缺")
                 mood_layout.addWidget(self.mood_text_2)
                 mood_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 mood_card.setLayout(mood_layout)
@@ -947,7 +958,7 @@ class MainUI(FluentWindow):
                 morning_exercise_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.morning_exercise_title_2 = BodyLabel("不宜")
                 morning_exercise_layout.addWidget(self.morning_exercise_title_2)
-                self.morning_exercise_text_2 = BodyLabel("早晨天气寒冷，请尽量避免户外晨练，若坚持室外晨练请注意保暖防冻，建议年老体弱人群适当减少晨练时间。")
+                self.morning_exercise_text_2 = BodyLabel("暂缺")
                 morning_exercise_layout.addWidget(self.morning_exercise_text_2)
                 morning_exercise_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 morning_exercise_card.setLayout(morning_exercise_layout)
@@ -959,7 +970,7 @@ class MainUI(FluentWindow):
                 road_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.road_conditions_title_2 = BodyLabel("干燥")
                 road_conditions_layout.addWidget(self.road_conditions_title_2)
-                self.road_conditions_text_2 = BodyLabel("天气较好，路面比较干燥，路况较好。")
+                self.road_conditions_text_2 = BodyLabel("暂缺")
                 road_conditions_layout.addWidget(self.road_conditions_text_2)
                 road_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 road_conditions_card.setLayout(road_conditions_layout)
@@ -971,7 +982,7 @@ class MainUI(FluentWindow):
                 shopping_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.shopping_title_2 = BodyLabel("适宜")
                 shopping_layout.addWidget(self.shopping_title_2)
-                self.shopping_text_2 = BodyLabel("天气较好，在这种天气里去逛街，既可畅快地放松身心，又会有很多意外收获，真是无比惬意。")
+                self.shopping_text_2 = BodyLabel("暂缺")
                 shopping_layout.addWidget(self.shopping_text_2)
                 shopping_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 shopping_card.setLayout(shopping_layout)
@@ -983,7 +994,7 @@ class MainUI(FluentWindow):
                 movement_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.movement_title_2 = BodyLabel("较适宜")
                 movement_layout.addWidget(self.movement_title_2)
-                self.movement_text_2 = BodyLabel("天气较好，无雨水困扰，较适宜进行各种运动，但因气温较低，在户外运动请注意增减衣物。")
+                self.movement_text_2 = BodyLabel("暂缺")
                 movement_layout.addWidget(self.movement_text_2)
                 movement_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 movement_card.setLayout(movement_layout)
@@ -995,7 +1006,7 @@ class MainUI(FluentWindow):
                 sun_protection_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.sun_protection_title_2 = BodyLabel("中等")
                 sun_protection_layout.addWidget(self.sun_protection_title_2)
-                self.sun_protection_text_2 = BodyLabel("属中等强度紫外辐射天气，外出时应注意防护，建议涂擦SPF指数高于15，PA+的防晒护肤品。")
+                self.sun_protection_text_2 = BodyLabel("暂缺")
                 sun_protection_layout.addWidget(self.sun_protection_text_2)
                 sun_protection_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 sun_protection_card.setLayout(sun_protection_layout)
@@ -1007,7 +1018,7 @@ class MainUI(FluentWindow):
                 transportation_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.transportation_title_2 = BodyLabel("良好")
                 transportation_layout.addWidget(self.transportation_title_2)
-                self.transportation_text_2 = BodyLabel("天气较好，路面干燥，交通气象条件良好，车辆可以正常行驶。")
+                self.transportation_text_2 = BodyLabel("暂缺")
                 transportation_layout.addWidget(self.transportation_text_2)
                 transportation_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 transportation_card.setLayout(transportation_layout)
@@ -1019,7 +1030,7 @@ class MainUI(FluentWindow):
                 umbrella_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.umbrella_title_2 = BodyLabel("不带伞")
                 umbrella_layout.addWidget(self.umbrella_title_2)
-                self.umbrella_text_2 = BodyLabel("天气较好，您在出门的时候无须带雨伞。")
+                self.umbrella_text_2 = BodyLabel("暂缺")
                 umbrella_layout.addWidget(self.umbrella_text_2)
                 umbrella_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 umbrella_card.setLayout(umbrella_layout)
@@ -1031,7 +1042,7 @@ class MainUI(FluentWindow):
                 uv_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.uv_title_2 = BodyLabel("中等")
                 uv_layout.addWidget(self.uv_title_2)
-                self.uv_text_2 = BodyLabel("属中等强度紫外线辐射天气，外出时建议涂擦SPF高于15、PA+的防晒护肤品，戴帽子、太阳镜。")
+                self.uv_text_2 = BodyLabel("暂缺")
                 uv_layout.addWidget(self.uv_text_2)
                 uv_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 uv_card.setLayout(uv_layout)
@@ -1041,7 +1052,7 @@ class MainUI(FluentWindow):
             # 第三天
             def day_3():
                 # 第一天
-                life_widget = MWidget()
+                life_widget = QWidget()
                 life_layout = QVBoxLayout()
                 life_widget.setLayout(life_layout)
                 # 空调开启卡片
@@ -1051,7 +1062,7 @@ class MainUI(FluentWindow):
                 air_conditioning_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.air_conditioning_title_3 = BodyLabel("开启制暖空调")
                 air_conditioning_layout.addWidget(self.air_conditioning_title_3)
-                self.air_conditioning_text_3 = BodyLabel("您将感到有些冷，可以适当开启制暖空调调节室内温度，以免着凉感冒。")
+                self.air_conditioning_text_3 = BodyLabel("暂缺")
                 air_conditioning_layout.addWidget(self.air_conditioning_text_3)
                 air_conditioning_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 air_conditioning_card.setLayout(air_conditioning_layout)
@@ -1063,7 +1074,7 @@ class MainUI(FluentWindow):
                 air_pollution_diffusion_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.air_pollution_diffusion_conditions_title_3 = BodyLabel("中")
                 air_pollution_diffusion_conditions_layout.addWidget(self.air_pollution_diffusion_conditions_title_3)
-                self.air_pollution_diffusion_conditions_text_3 = BodyLabel("气象条件对空气污染物稀释、扩散和清除无明显影响，易感人群应适当减少室外活动时间")
+                self.air_pollution_diffusion_conditions_text_3 = BodyLabel("暂缺")
                 air_pollution_diffusion_conditions_layout.addWidget(self.air_pollution_diffusion_conditions_text_3)
                 air_pollution_diffusion_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 air_pollution_diffusion_conditions_card.setLayout(air_pollution_diffusion_conditions_layout)
@@ -1075,7 +1086,7 @@ class MainUI(FluentWindow):
                 dry_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.dry_title_3 = BodyLabel("基本适宜")
                 dry_layout.addWidget(self.dry_title_3)
-                self.dry_text_3 = BodyLabel("天气不错，午后温暖的阳光仍能满足你驱潮消霉杀菌的晾晒需求。")
+                self.dry_text_3 = BodyLabel("暂缺")
                 dry_layout.addWidget(self.dry_text_3)
                 dry_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 dry_card.setLayout(dry_layout)
@@ -1087,7 +1098,7 @@ class MainUI(FluentWindow):
                 allergies_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.allergies_title_3 = BodyLabel("极不易发")
                 allergies_layout.addWidget(self.allergies_title_3)
-                self.allergies_text_3 = BodyLabel("天气条件极不易诱发过敏，可放心外出，享受生活。")
+                self.allergies_text_3 = BodyLabel("暂缺")
                 allergies_layout.addWidget(self.allergies_text_3)
                 allergies_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 allergies_card.setLayout(allergies_layout)
@@ -1099,7 +1110,7 @@ class MainUI(FluentWindow):
                 beer_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.beer_title_3 = BodyLabel("不适宜")
                 beer_layout.addWidget(self.beer_title_3)
-                self.beer_text_3 = BodyLabel("寒冷的天气可能会减弱啤酒对您的诱惑，可少量饮用常温啤酒。")
+                self.beer_text_3 = BodyLabel("暂缺")
                 beer_layout.addWidget(self.beer_text_3)
                 beer_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 beer_card.setLayout(beer_layout)
@@ -1111,7 +1122,7 @@ class MainUI(FluentWindow):
                 boating_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.boating_title_3 = BodyLabel("不适宜")
                 boating_layout.addWidget(self.boating_title_3)
-                self.boating_text_3 = BodyLabel("白天天气寒冷，不适宜划船。")
+                self.boating_text_3 = BodyLabel("暂缺")
                 boating_layout.addWidget(self.boating_text_3)
                 boating_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 boating_card.setLayout(boating_layout)
@@ -1123,7 +1134,7 @@ class MainUI(FluentWindow):
                 car_wash_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.car_wash_title_3 = BodyLabel("较适宜")
                 car_wash_layout.addWidget(self.car_wash_title_3)
-                self.car_wash_text_3 = BodyLabel("较适宜洗车，未来一天无雨，风力较小，擦洗一新的汽车至少能保持一天。")
+                self.car_wash_text_3 = BodyLabel("暂缺")
                 car_wash_layout.addWidget(self.car_wash_text_3)
                 car_wash_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 car_wash_card.setLayout(car_wash_layout)
@@ -1135,7 +1146,7 @@ class MainUI(FluentWindow):
                 comfort_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.comfort_title_3 = BodyLabel("较不舒适")
                 comfort_layout.addWidget(self.comfort_title_3)
-                self.comfort_text_3 = BodyLabel("白天天气晴好，但仍会使您感觉偏冷，不太舒适，请注意适时添加衣物，以防感冒。")
+                self.comfort_text_3 = BodyLabel("暂缺")
                 comfort_layout.addWidget(self.comfort_text_3)
                 comfort_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 comfort_card.setLayout(comfort_layout)
@@ -1147,7 +1158,7 @@ class MainUI(FluentWindow):
                 dressing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.dressing_title_3 = BodyLabel("冷")
                 dressing_layout.addWidget(self.dressing_title_3)
-                self.dressing_text_3 = BodyLabel("天气冷，建议着棉服、羽绒服、皮夹克加羊毛衫等冬季服装。年老体弱者宜着厚棉衣、冬大衣或厚羽绒服。")
+                self.dressing_text_3 = BodyLabel("暂缺")
                 dressing_layout.addWidget(self.dressing_text_3)
                 dressing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 dressing_card.setLayout(dressing_layout)
@@ -1159,7 +1170,7 @@ class MainUI(FluentWindow):
                 fishing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.fishing_title_3 = BodyLabel("不宜")
                 fishing_layout.addWidget(self.fishing_title_3)
-                self.fishing_text_3 = BodyLabel("天气冷，不适合垂钓。")
+                self.fishing_text_3 = BodyLabel("暂缺")
                 fishing_layout.addWidget(self.fishing_text_3)
                 fishing_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 fishing_card.setLayout(fishing_layout)
@@ -1171,7 +1182,7 @@ class MainUI(FluentWindow):
                 cold_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.cold_title_3 = BodyLabel("易发")
                 cold_layout.addWidget(self.cold_title_3)
-                self.cold_text_3 = BodyLabel("昼夜温差很大，易发生感冒，请注意适当增减衣服，加强自我防护避免感冒。")
+                self.cold_text_3 = BodyLabel("暂缺")
                 cold_layout.addWidget(self.cold_text_3)
                 cold_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 cold_card.setLayout(cold_layout)
@@ -1183,7 +1194,7 @@ class MainUI(FluentWindow):
                 fly_kite_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.fly_kite_title_3 = BodyLabel("不宜")
                 fly_kite_layout.addWidget(self.fly_kite_title_3)
-                self.fly_kite_text_3 = BodyLabel("天气寒冷，不适宜放风筝。")
+                self.fly_kite_text_3 = BodyLabel("暂缺")
                 fly_kite_layout.addWidget(self.fly_kite_text_3)
                 fly_kite_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 fly_kite_card.setLayout(fly_kite_layout)
@@ -1195,7 +1206,7 @@ class MainUI(FluentWindow):
                 makeup_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.makeup_title_3 = BodyLabel("保湿")
                 makeup_layout.addWidget(self.makeup_title_3)
-                self.makeup_text_3 = BodyLabel("天气寒冷，请用滋润保湿型化妆品，少扑粉，使用润唇膏后再抹口红。")
+                self.makeup_text_3 = BodyLabel("暂缺")
                 makeup_layout.addWidget(self.makeup_text_3)
                 makeup_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 makeup_card.setLayout(makeup_layout)
@@ -1207,7 +1218,7 @@ class MainUI(FluentWindow):
                 mood_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.mood_title_3 = BodyLabel("较好")
                 mood_layout.addWidget(self.mood_title_3)
-                self.mood_text_3 = BodyLabel("天气较好，柔和的阳光透过寒冷的空气给大地带来了温暖，也驱除了您身心的疲惫，让您的心情亮丽得几乎能触摸到成功与幸福的影子。")
+                self.mood_text_3 = BodyLabel("暂缺")
                 mood_layout.addWidget(self.mood_text_3)
                 mood_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 mood_card.setLayout(mood_layout)
@@ -1219,7 +1230,7 @@ class MainUI(FluentWindow):
                 morning_exercise_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.morning_exercise_title_3 = BodyLabel("不宜")
                 morning_exercise_layout.addWidget(self.morning_exercise_title_3)
-                self.morning_exercise_text_3 = BodyLabel("早晨天气寒冷，请尽量避免户外晨练，若坚持室外晨练请注意保暖防冻，建议年老体弱人群适当减少晨练时间。")
+                self.morning_exercise_text_3 = BodyLabel("暂缺")
                 morning_exercise_layout.addWidget(self.morning_exercise_text_3)
                 morning_exercise_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 morning_exercise_card.setLayout(morning_exercise_layout)
@@ -1231,7 +1242,7 @@ class MainUI(FluentWindow):
                 road_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.road_conditions_title_3 = BodyLabel("干燥")
                 road_conditions_layout.addWidget(self.road_conditions_title_3)
-                self.road_conditions_text_3 = BodyLabel("天气较好，路面比较干燥，路况较好。")
+                self.road_conditions_text_3 = BodyLabel("暂缺")
                 road_conditions_layout.addWidget(self.road_conditions_text_3)
                 road_conditions_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 road_conditions_card.setLayout(road_conditions_layout)
@@ -1243,7 +1254,7 @@ class MainUI(FluentWindow):
                 shopping_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.shopping_title_3 = BodyLabel("较适宜")
                 shopping_layout.addWidget(self.shopping_title_3)
-                self.shopping_text_3 = BodyLabel("天气较好，较适宜逛街，不过出门前要穿暖和一点，千万别着凉了。")
+                self.shopping_text_3 = BodyLabel("暂缺")
                 shopping_layout.addWidget(self.shopping_text_3)
                 shopping_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 shopping_card.setLayout(shopping_layout)
@@ -1255,7 +1266,7 @@ class MainUI(FluentWindow):
                 movement_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.movement_title_3 = BodyLabel("较不宜")
                 movement_layout.addWidget(self.movement_title_3)
-                self.movement_text_3 = BodyLabel("天气较好，但考虑天气寒冷，推荐您进行室内运动，户外运动时请注意保暖并做好准备活动。")
+                self.movement_text_3 = BodyLabel("暂缺")
                 movement_layout.addWidget(self.movement_text_3)
                 movement_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 movement_card.setLayout(movement_layout)
@@ -1267,7 +1278,7 @@ class MainUI(FluentWindow):
                 sun_protection_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.sun_protection_title_3 = BodyLabel("较弱")
                 sun_protection_layout.addWidget(self.sun_protection_title_3)
-                self.sun_protection_text_3 = BodyLabel("紫外线强度较弱，建议涂擦SPF在12-15之间，PA+的防晒护肤品。")
+                self.sun_protection_text_3 = BodyLabel("暂缺")
                 sun_protection_layout.addWidget(self.sun_protection_text_3)
                 sun_protection_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 sun_protection_card.setLayout(sun_protection_layout)
@@ -1279,7 +1290,7 @@ class MainUI(FluentWindow):
                 transportation_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.transportation_title_3 = BodyLabel("良好")
                 transportation_layout.addWidget(self.transportation_title_3)
-                self.transportation_text_3 = BodyLabel("天气较好，路面干燥，交通气象条件良好，车辆可以正常行驶。")
+                self.transportation_text_3 = BodyLabel("暂缺")
                 transportation_layout.addWidget(self.transportation_text_3)
                 transportation_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 transportation_card.setLayout(transportation_layout)
@@ -1291,7 +1302,7 @@ class MainUI(FluentWindow):
                 umbrella_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.umbrella_title_3 = BodyLabel("不带伞")
                 umbrella_layout.addWidget(self.umbrella_title_3)
-                self.umbrella_text_3 = BodyLabel("天气较好，您在出门的时候无须带雨伞。")
+                self.umbrella_text_3 = BodyLabel("暂缺")
                 umbrella_layout.addWidget(self.umbrella_text_3)
                 umbrella_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 umbrella_card.setLayout(umbrella_layout)
@@ -1303,7 +1314,7 @@ class MainUI(FluentWindow):
                 uv_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 self.uv_title_3 = BodyLabel("弱")
                 uv_layout.addWidget(self.uv_title_3)
-                self.uv_text_3 = BodyLabel("紫外线强度较弱，建议出门前涂擦SPF在12-15之间、PA+的防晒护肤品。")
+                self.uv_text_3 = BodyLabel("暂缺")
                 uv_layout.addWidget(self.uv_text_3)
                 uv_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
                 uv_card.setLayout(uv_layout)
@@ -1346,9 +1357,9 @@ class MainUI(FluentWindow):
         self.weather_scrollArea.setStyleSheet("QScrollArea{background: transparent; border: none}") # 滚动区域透明
 
         # 设置视图
-        weather_view = MWidget()
+        weather_view = QWidget()
         weather_view.setStyleSheet("QWidget{background: transparent}") # 视图透明
-        self.weather_view_layout = MVLayout(weather_view) #视图布局
+        self.weather_view_layout = QVBoxLayout(weather_view) #视图布局
         self.weather_view_layout.setSpacing(5) # 设置间距
 
         # 天气实况卡片
@@ -1382,7 +1393,7 @@ class MainUI(FluentWindow):
         self.library_scrollArea.setStyleSheet("QScrollArea{background: transparent; border: none}") # 滚动区域透明
 
         # 设置视图
-        library_view = MWidget()
+        library_view = QWidget()
         library_view.setStyleSheet("QWidget{background: transparent}") # 视图透明
         self.library_view_layout = FlowLayout(library_view) #视图布局
         self.library_view_layout.setSpacing(5) # 设置间距
@@ -1436,7 +1447,7 @@ class MainUI(FluentWindow):
     # 初始化设置
     def init_setting(self):
         # 嵌入垂直布局
-        self.setting_vlayout = MVLayout(self.setting)
+        self.setting_vlayout = QVBoxLayout(self.setting)
         # 滚动画布
         self.setting_scrollArea = SingleDirectionScrollArea(orient=Qt.Vertical) # 竖直方向
         self.setting_scrollArea.setWidgetResizable(True) # 内部控件可调整大小
@@ -1444,7 +1455,7 @@ class MainUI(FluentWindow):
         self.setting_scrollArea.setStyleSheet("QScrollArea{background: transparent; border: none}") # 滚动区域透明
 
         # 设置视图
-        self.setting_view = MWidget()
+        self.setting_view = QWidget()
         self.setting_view.setStyleSheet("QWidget{background: transparent}") # 视图透明
         self.setting_view_layout = QVBoxLayout(self.setting_view) #视图布局
 
@@ -1524,36 +1535,343 @@ class MainUI(FluentWindow):
                 parent=self
             )
 
+    # 更新天气
+    def update_weather(self):
+        InfoBar.success(
+            title="成功",
+            content=f"天气信息已更新",
+            parent=self,
+            position=InfoBarPosition.TOP
+        )
+
+
+        # 天气实况
+        resp = requests.get(f"https://api.seniverse.com/v3/weather/now.json?key=SH1ORw8vdN4KiDYaa&location=linyi&language=zh-Hans&unit=c")
+        conditions = resp.json()["results"][0]
+        print(conditions)
+        # 城市
+        self.weather_city_label.setText(conditions["location"]["name"])
+        # 温度
+        self.weather_today_temperature_label.setText(f"{conditions['now']['temperature']}℃")
+        # 天气
+        self.weather_today_text_label.setText(conditions["now"]["text"])
+        # 图标
+        self.weather_today_image_label.setPixmap(BPP.get(self.weather_map.get(conditions["now"]["code"])))
+        self.weather_today_image_label.scaledToHeight(60)
+
+
+        # 逐日天气预报
+        resp = requests.get(f"https://api.seniverse.com/v3/weather/daily.json?key=SH1ORw8vdN4KiDYaa&location=linyi&language=zh-Hans&unit=c&start=0&days=3")
+        forecast = resp.json()["results"][0]
+        print(forecast)
+        # 今天 白天
+        self.weather_future_image_label_1_1.setPixmap(BPP.get(self.weather_map.get(forecast["daily"][0]["code_day"])))
+        self.weather_future_image_label_1_1.scaledToHeight(60)
+        # 今天 黑天
+        self.weather_future_image_label_1_2.setPixmap(BPP.get(self.weather_map.get(forecast["daily"][0]["code_night"])))
+        self.weather_future_image_label_1_2.scaledToHeight(60)
+        # 今天 最高温度
+        self.max_temperature_1.setText(f"{forecast['daily'][0]['high']}℃")
+        # 今天 最低温度
+        self.min_temperature_1.setText(f"{forecast['daily'][0]['low']}℃")
+        # 今天 降雨量
+        self.precipitation_1.setText(f"降水量 {forecast['daily'][0]['rainfall']} mm")
+        # 今天 降水概率
+        self.precipitation_probability_1.setText(f"降水概率 {int(float(forecast['daily'][0]['precip'])*100)} %")
+        # 今天 风向
+        self.qind_direction_1.setText(f"风向 {forecast['daily'][0]['wind_direction']}")
+        # 今天 风向角度
+        self.wind_direction_angle_1.setText(f"风向角度 {forecast['daily'][0]['wind_direction_degree']}")
+        # 今天 风速
+        self.wind_speed_1.setText(f"风速 {forecast['daily'][0]['wind_speed']} km/h")
+        # 今天 风力等级
+        self.wind_rating_1.setText(f"风力等级 {forecast['daily'][0]['wind_scale']}")
+        # 今天 相对湿度
+        self.relative_humidity_1.setText(f"相对湿度 {forecast['daily'][0]['humidity']} %")
+
+        # 明天 白天
+        self.weather_future_image_label_2_1.setPixmap(BPP.get(self.weather_map.get(forecast["daily"][1]["code_day"])))
+        self.weather_future_image_label_2_1.scaledToHeight(60)
+        # 明天 黑天
+        self.weather_future_image_label_2_2.setPixmap(BPP.get(self.weather_map.get(forecast["daily"][1]["code_night"])))
+        self.weather_future_image_label_2_2.scaledToHeight(60)
+        # 明天 最高温度
+        self.max_temperature_2.setText(f"{forecast['daily'][1]['high']}℃")
+        # 明天 最低温度
+        self.min_temperature_2.setText(f"{forecast['daily'][1]['low']}℃")
+        # 明天 降雨量
+        self.precipitation_2.setText(f"降水量 {forecast['daily'][1]['rainfall']} mm")
+        # 明天 降水概率
+        self.precipitation_probability_2.setText(f"降水概率 {int(float(forecast['daily'][1]['precip'])*100)} %")
+        # 明天 风向
+        self.qind_direction_2.setText(f"风向 {forecast['daily'][1]['wind_direction']}")
+        # 明天 风向角度
+        self.wind_direction_angle_2.setText(f"风向角度 {forecast['daily'][1]['wind_direction_degree']}")
+        # 明天 风速
+        self.wind_speed_2.setText(f"风速 {forecast['daily'][1]['wind_speed']} km/h")
+        # 明天 风力等级
+        self.wind_rating_2.setText(f"风力等级 {forecast['daily'][1]['wind_scale']}")
+        # 明天 相对湿度
+        self.relative_humidity_2.setText(f"相对湿度 {forecast['daily'][1]['humidity']} %")
+
+        # 后天 白天
+        self.weather_future_image_label_3_1.setPixmap(BPP.get(self.weather_map.get(forecast["daily"][2]["code_day"])))
+        self.weather_future_image_label_3_1.scaledToHeight(60)
+        # 后天 黑天
+        self.weather_future_image_label_3_2.setPixmap(BPP.get(self.weather_map.get(forecast["daily"][2]["code_night"])))
+        self.weather_future_image_label_3_2.scaledToHeight(60)
+        # 后天 最高温度
+        self.max_temperature_3.setText(f"{forecast['daily'][2]['high']}℃")
+        # 后天 最低温度
+        self.min_temperature_3.setText(f"{forecast['daily'][2]['low']}℃")
+        # 后天 降雨量
+        self.precipitation_3.setText(f"降水量 {forecast['daily'][2]['rainfall']} mm")
+        # 后天 降水概率
+        self.precipitation_probability_3.setText(f"降水概率 {int(float(forecast['daily'][2]['precip'])*100)} %")
+        # 后天 风向
+        self.qind_direction_3.setText(f"风向 {forecast['daily'][2]['wind_direction']}")
+        # 后天 风向角度
+        self.wind_direction_angle_3.setText(f"风向角度 {forecast['daily'][2]['wind_direction_degree']}")
+        # 后天 风速
+        self.wind_speed_3.setText(f"风速 {forecast['daily'][2]['wind_speed']} km/h")
+        # 后天 风力等级
+        self.wind_rating_3.setText(f"风力等级 {forecast['daily'][2]['wind_scale']}")
+        # 后天 相对湿度
+        self.relative_humidity_3.setText(f"相对湿度 {forecast['daily'][2]['humidity']} %")
+
+
+        # 生活指数
+        resp = requests.get(f"https://api.seniverse.com/v3/life/suggestion.json?key=SH1ORw8vdN4KiDYaa&location=linyi&language=zh-Hans&days=3")
+        index = resp.json()["results"][0]
+        print(index)
+        # 今天 空调开启
+        self.air_conditioning_title_1.setText(f"{index['suggestion'][0]['ac']['brief']}")
+        self.air_conditioning_text_1.setText(f"{index['suggestion'][0]['ac']['details']}")
+        # 今天 空气污染扩散条件
+        self.air_pollution_diffusion_conditions_title_1.setText(f"{index['suggestion'][0]['air_pollution']['brief']}")
+        self.air_pollution_diffusion_conditions_text_1.setText(f"{index['suggestion'][0]['air_pollution']['details']}")
+        # 今天 晾晒
+        self.dry_title_1.setText(f"{index['suggestion'][0]['airing']['brief']}")
+        self.dry_text_1.setText(f"{index['suggestion'][0]['airing']['details']}")
+        # 今天 过敏
+        self.allergies_title_1.setText(f"{index['suggestion'][0]['allergy']['brief']}")
+        self.allergies_text_1.setText(f"{index['suggestion'][0]['allergy']['details']}")
+        # 今天 啤酒
+        self.beer_title_1.setText(f"{index['suggestion'][0]['beer']['brief']}")
+        self.beer_text_1.setText(f"{index['suggestion'][0]['beer']['details']}")
+        # 今天 划船
+        self.boating_title_1.setText(f"{index['suggestion'][0]['boating']['brief']}")
+        self.boating_text_1.setText(f"{index['suggestion'][0]['boating']['details']}")
+        # 今天 洗车
+        self.car_wash_title_1.setText(f"{index['suggestion'][0]['car_washing']['brief']}")
+        self.car_wash_text_1.setText(f"{index['suggestion'][0]['car_washing']['details']}")
+        # 今天 舒适度
+        self.comfort_title_1.setText(f"{index['suggestion'][0]['comfort']['brief']}")
+        self.comfort_text_1.setText(f"{index['suggestion'][0]['comfort']['details']}")
+        # 今天 穿衣
+        self.dressing_title_1.setText(f"{index['suggestion'][0]['dressing']['brief']}")
+        self.dressing_text_1.setText(f"{index['suggestion'][0]['dressing']['details']}")
+        # 今天 钓鱼
+        self.fishing_title_1.setText(f"{index['suggestion'][0]['fishing']['brief']}")
+        self.fishing_text_1.setText(f"{index['suggestion'][0]['fishing']['details']}")
+        # 今天 感冒
+        self.cold_title_1.setText(f"{index['suggestion'][0]['flu']['brief']}")
+        self.cold_text_1.setText(f"{index['suggestion'][0]['flu']['details']}")
+        # 今天 放风筝
+        self.fly_kite_title_1.setText(f"{index['suggestion'][0]['kiteflying']['brief']}")
+        self.fly_kite_text_1.setText(f"{index['suggestion'][0]['kiteflying']['details']}")
+        # 今天 化妆
+        self.makeup_title_1.setText(f"{index['suggestion'][0]['makeup']['brief']}")
+        self.makeup_text_1.setText(f"{index['suggestion'][0]['makeup']['details']}")
+        # 今天 心情
+        self.mood_title_1.setText(f"{index['suggestion'][0]['mood']['brief']}")
+        self.mood_text_1.setText(f"{index['suggestion'][0]['mood']['details']}")
+        # 今天 晨练
+        self.morning_exercise_title_1.setText(f"{index['suggestion'][0]['morning_sport']['brief']}")
+        self.morning_exercise_text_1.setText(f"{index['suggestion'][0]['morning_sport']['details']}")
+        # 今天 路况
+        self.road_conditions_title_1.setText(f"{index['suggestion'][0]['road_condition']['brief']}")
+        self.road_conditions_text_1.setText(f"{index['suggestion'][0]['road_condition']['details']}")
+        # 今天 购物
+        self.shopping_title_1.setText(f"{index['suggestion'][0]['shopping']['brief']}")
+        self.shopping_text_1.setText(f"{index['suggestion'][0]['shopping']['details']}")
+        # 今天 运动
+        self.movement_title_1.setText(f"{index['suggestion'][0]['sport']['brief']}")
+        self.movement_text_1.setText(f"{index['suggestion'][0]['sport']['details']}")
+        # 今天 防晒
+        self.sun_protection_title_1.setText(f"{index['suggestion'][0]['sunscreen']['brief']}")
+        self.sun_protection_text_1.setText(f"{index['suggestion'][0]['sunscreen']['details']}")
+        # 今天 交通
+        self.transportation_title_1.setText(f"{index['suggestion'][0]['traffic']['brief']}")
+        self.transportation_text_1.setText(f"{index['suggestion'][0]['traffic']['details']}")
+        # 今天 雨伞
+        self.umbrella_title_1.setText(f"{index['suggestion'][0]['umbrella']['brief']}")
+        self.umbrella_text_1.setText(f"{index['suggestion'][0]['umbrella']['details']}")
+        # 今天 紫外线
+        self.uv_title_1.setText(f"{index['suggestion'][0]['uv']['brief']}")
+        self.uv_text_1.setText(f"{index['suggestion'][0]['uv']['details']}")
+
+        # 明天 空调开启
+        self.air_conditioning_title_2.setText(f"{index['suggestion'][1]['ac']['brief']}")
+        self.air_conditioning_text_2.setText(f"{index['suggestion'][1]['ac']['details']}")
+        # 明天 空气污染扩散条件
+        self.air_pollution_diffusion_conditions_title_2.setText(f"{index['suggestion'][1]['air_pollution']['brief']}")
+        self.air_pollution_diffusion_conditions_text_2.setText(f"{index['suggestion'][1]['air_pollution']['details']}")
+        # 明天 晾晒
+        self.dry_title_2.setText(f"{index['suggestion'][1]['airing']['brief']}")
+        self.dry_text_2.setText(f"{index['suggestion'][1]['airing']['details']}")
+        # 明天 过敏
+        self.allergies_title_2.setText(f"{index['suggestion'][1]['allergy']['brief']}")
+        self.allergies_text_2.setText(f"{index['suggestion'][1]['allergy']['details']}")
+        # 明天 啤酒
+        self.beer_title_2.setText(f"{index['suggestion'][1]['beer']['brief']}")
+        self.beer_text_2.setText(f"{index['suggestion'][1]['beer']['details']}")
+        # 明天 划船
+        self.boating_title_2.setText(f"{index['suggestion'][1]['boating']['brief']}")
+        self.boating_text_2.setText(f"{index['suggestion'][1]['boating']['details']}")
+        # 明天 洗车
+        self.car_wash_title_2.setText(f"{index['suggestion'][1]['car_washing']['brief']}")
+        self.car_wash_text_2.setText(f"{index['suggestion'][1]['car_washing']['details']}")
+        # 明天 舒适度
+        self.comfort_title_2.setText(f"{index['suggestion'][1]['comfort']['brief']}")
+        self.comfort_text_2.setText(f"{index['suggestion'][1]['comfort']['details']}")
+        # 明天 穿衣
+        self.dressing_title_2.setText(f"{index['suggestion'][1]['dressing']['brief']}")
+        self.dressing_text_2.setText(f"{index['suggestion'][1]['dressing']['details']}")
+        # 明天 钓鱼
+        self.fishing_title_2.setText(f"{index['suggestion'][1]['fishing']['brief']}")
+        self.fishing_text_2.setText(f"{index['suggestion'][1]['fishing']['details']}")
+        # 明天 感冒
+        self.cold_title_2.setText(f"{index['suggestion'][1]['flu']['brief']}")
+        self.cold_text_2.setText(f"{index['suggestion'][1]['flu']['details']}")
+        # 明天 放风筝
+        self.fly_kite_title_2.setText(f"{index['suggestion'][1]['kiteflying']['brief']}")
+        self.fly_kite_text_2.setText(f"{index['suggestion'][1]['kiteflying']['details']}")
+        # 明天 化妆
+        self.makeup_title_2.setText(f"{index['suggestion'][1]['makeup']['brief']}")
+        self.makeup_text_2.setText(f"{index['suggestion'][1]['makeup']['details']}")
+        # 明天 心情
+        self.mood_title_2.setText(f"{index['suggestion'][1]['mood']['brief']}")
+        self.mood_text_2.setText(f"{index['suggestion'][1]['mood']['details']}")
+        # 明天 晨练
+        self.morning_exercise_title_2.setText(f"{index['suggestion'][1]['morning_sport']['brief']}")
+        self.morning_exercise_text_2.setText(f"{index['suggestion'][1]['morning_sport']['details']}")
+        # 明天 路况
+        self.road_conditions_title_2.setText(f"{index['suggestion'][1]['road_condition']['brief']}")
+        self.road_conditions_text_2.setText(f"{index['suggestion'][1]['road_condition']['details']}")
+        # 明天 购物
+        self.shopping_title_2.setText(f"{index['suggestion'][1]['shopping']['brief']}")
+        self.shopping_text_2.setText(f"{index['suggestion'][1]['shopping']['details']}")
+        # 明天 运动
+        self.movement_title_2.setText(f"{index['suggestion'][1]['sport']['brief']}")
+        self.movement_text_2.setText(f"{index['suggestion'][1]['sport']['details']}")
+        # 明天 防晒
+        self.sun_protection_title_2.setText(f"{index['suggestion'][1]['sunscreen']['brief']}")
+        self.sun_protection_text_2.setText(f"{index['suggestion'][1]['sunscreen']['details']}")
+        # 明天 交通
+        self.transportation_title_2.setText(f"{index['suggestion'][1]['traffic']['brief']}")
+        self.transportation_text_2.setText(f"{index['suggestion'][1]['traffic']['details']}")
+        # 明天 雨伞
+        self.umbrella_title_2.setText(f"{index['suggestion'][1]['umbrella']['brief']}")
+        self.umbrella_text_2.setText(f"{index['suggestion'][1]['umbrella']['details']}")
+        # 明天 紫外线
+        self.uv_title_2.setText(f"{index['suggestion'][1]['uv']['brief']}")
+        self.uv_text_2.setText(f"{index['suggestion'][1]['uv']['details']}")
+
+        # 后天 空调开启
+        self.air_conditioning_title_3.setText(f"{index['suggestion'][2]['ac']['brief']}")
+        self.air_conditioning_text_3.setText(f"{index['suggestion'][2]['ac']['details']}")
+        # 后天 空气污染扩散条件
+        self.air_pollution_diffusion_conditions_title_3.setText(f"{index['suggestion'][2]['air_pollution']['brief']}")
+        self.air_pollution_diffusion_conditions_text_3.setText(f"{index['suggestion'][2]['air_pollution']['details']}")
+        # 后天 晾晒
+        self.dry_title_3.setText(f"{index['suggestion'][2]['airing']['brief']}")
+        self.dry_text_3.setText(f"{index['suggestion'][2]['airing']['details']}")
+        # 后天 过敏
+        self.allergies_title_3.setText(f"{index['suggestion'][2]['allergy']['brief']}")
+        self.allergies_text_3.setText(f"{index['suggestion'][2]['allergy']['details']}")
+        # 后天 啤酒
+        self.beer_title_3.setText(f"{index['suggestion'][2]['beer']['brief']}")
+        self.beer_text_3.setText(f"{index['suggestion'][2]['beer']['details']}")
+        # 后天 划船
+        self.boating_title_3.setText(f"{index['suggestion'][2]['boating']['brief']}")
+        self.boating_text_3.setText(f"{index['suggestion'][2]['boating']['details']}")
+        # 后天 洗车
+        self.car_wash_title_3.setText(f"{index['suggestion'][2]['car_washing']['brief']}")
+        self.car_wash_text_3.setText(f"{index['suggestion'][2]['car_washing']['details']}")
+        # 后天 舒适度
+        self.comfort_title_3.setText(f"{index['suggestion'][2]['comfort']['brief']}")
+        self.comfort_text_3.setText(f"{index['suggestion'][2]['comfort']['details']}")
+        # 后天 穿衣
+        self.dressing_title_3.setText(f"{index['suggestion'][2]['dressing']['brief']}")
+        self.dressing_text_3.setText(f"{index['suggestion'][2]['dressing']['details']}")
+        # 后天 钓鱼
+        self.fishing_title_3.setText(f"{index['suggestion'][2]['fishing']['brief']}")
+        self.fishing_text_3.setText(f"{index['suggestion'][2]['fishing']['details']}")
+        # 后天 感冒
+        self.cold_title_3.setText(f"{index['suggestion'][2]['flu']['brief']}")
+        self.cold_text_3.setText(f"{index['suggestion'][2]['flu']['details']}")
+        # 后天 放风筝
+        self.fly_kite_title_3.setText(f"{index['suggestion'][2]['kiteflying']['brief']}")
+        self.fly_kite_text_3.setText(f"{index['suggestion'][2]['kiteflying']['details']}")
+        # 后天 化妆
+        self.makeup_title_3.setText(f"{index['suggestion'][2]['makeup']['brief']}")
+        self.makeup_text_3.setText(f"{index['suggestion'][2]['makeup']['details']}")
+        # 后天 心情
+        self.mood_title_3.setText(f"{index['suggestion'][2]['mood']['brief']}")
+        self.mood_text_3.setText(f"{index['suggestion'][2]['mood']['details']}")
+        # 后天 晨练
+        self.morning_exercise_title_3.setText(f"{index['suggestion'][2]['morning_sport']['brief']}")
+        self.morning_exercise_text_3.setText(f"{index['suggestion'][2]['morning_sport']['details']}")
+        # 后天 路况
+        self.road_conditions_title_3.setText(f"{index['suggestion'][2]['road_condition']['brief']}")
+        self.road_conditions_text_3.setText(f"{index['suggestion'][2]['road_condition']['details']}")
+        # 后天 购物
+        self.shopping_title_3.setText(f"{index['suggestion'][2]['shopping']['brief']}")
+        self.shopping_text_3.setText(f"{index['suggestion'][2]['shopping']['details']}")
+        # 后天 运动
+        self.movement_title_3.setText(f"{index['suggestion'][2]['sport']['brief']}")
+        self.movement_text_3.setText(f"{index['suggestion'][2]['sport']['details']}")
+        # 后天 防晒
+        self.sun_protection_title_3.setText(f"{index['suggestion'][2]['sunscreen']['brief']}")
+        self.sun_protection_text_3.setText(f"{index['suggestion'][2]['sunscreen']['details']}")
+        # 后天 交通
+        self.transportation_title_3.setText(f"{index['suggestion'][2]['traffic']['brief']}")
+        self.transportation_text_3.setText(f"{index['suggestion'][2]['traffic']['details']}")
+        # 后天 雨伞
+        self.umbrella_title_3.setText(f"{index['suggestion'][2]['umbrella']['brief']}")
+        self.umbrella_text_3.setText(f"{index['suggestion'][2]['umbrella']['details']}")
+        # 后天 紫外线
+        self.uv_title_3.setText(f"{index['suggestion'][2]['uv']['brief']}")
+        self.uv_text_3.setText(f"{index['suggestion'][2]['uv']['details']}")
+
+
+        # 最后更新
+        #self.weather_Last_update_time_label.setText(datetime.fromisoformat(conditions["last_update"]).strftime('%H:%M:%S'))
+
+
 
 if __name__ == "__main__":
 
-    # 启用OpenGL渲染
-    QApplication.setAttribute(Qt.AA_UseOpenGLES, True)
-    QApplication.setAttribute(Qt.AA_UseDesktopOpenGL, True)
-
-    QApplication.setAttribute(Qt.AA_UseSoftwareOpenGL, False)
+    # 禁止创建原生控件同级窗口
+    QApplication.setAttribute(Qt.ApplicationAttribute.AA_DontCreateNativeWidgetSiblings)
+    # 启用高DPI缩放
+    QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
+    # 支持非整数缩放比
+    QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
+    # 使用高 DPI 像素映射
     QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
-
-    # DPI缩放
-    if File.read_json(os.getenv('APPDATA')+"\\STD Studio\\Metaverse 4\\Config\\zoom.json").get('zoom'):
-        # 启用高DPI缩放
-        QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
-        # 支持非整数缩放比
-        QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
 
     app = QApplication([])
     # 主题
-    model = File.read_json(os.getenv('APPDATA')+"\\STD Studio\\Metaverse 4\\Config\\theme.json").get('theme_mode')
-    if model == "Light":
-        setTheme(Theme.LIGHT)
-    elif model == "Dark":
-        setTheme(Theme.DARK)
-    elif model == "Auto":
-        setTheme(Theme.AUTO)
+    # if model == "Light":
+    #     setTheme(Theme.LIGHT)
+    # elif model == "Dark":
+    #     setTheme(Theme.DARK)
+    # elif model == "Auto":
+    #     setTheme(Theme.AUTO)
+    setTheme(Theme.DARK)
     mainWin = MainUI()
     mainWin.show()
 
-    # 壁纸引擎
-    if File.read_json(os.getenv('APPDATA') + "\\STD Studio\\Metaverse 4\\Config\\wallpaper.json").get('wallpaper'):
-        mainWin.activation_WallpaperEngine()
     sys.exit(app.exec_())
