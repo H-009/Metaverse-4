@@ -2,15 +2,16 @@ import ctypes
 import os
 import sys
 
+from MetaverseSDK.MetaverseUI.MWidgets.MStackedWidget import SimpleAnimatedStackedWidget
 from PyQt5.QtGui import QIcon, QRegExpValidator
-from PyQt5.QtWidgets import QApplication, QLabel,QVBoxLayout, QLineEdit, QSpacerItem, QSizePolicy
+from PyQt5.QtWidgets import QApplication, QLabel, QVBoxLayout, QLineEdit, QSpacerItem, QSizePolicy, QHBoxLayout, QWidget
 from qfluentwidgets import TitleLabel, SplitTitleBar, setThemeColor, LineEdit, BodyLabel, PrimaryPushButton, CheckBox, \
     HyperlinkButton, InfoBar, InfoBarPosition, MessageBox, setTheme, Theme
 from qfluentwidgets.components.widgets.frameless_window import FramelessWindow
 from qframelesswindow import AcrylicWindow
 from PyQt5 import QtGui
 
-from MetaverseSDK.MetaverseUI.MWidgets import MWidget, MHLayout,MSimpleAnimatedStackedWidget
+from MetaverseSDK.MetaverseUI.MWidgets import MWidget
 from MetaverseSDK.MetaverseTool import Adaptive,File,Treatment
 
 from PyQt5.QtCore import Qt, QRegExp, pyqtSignal
@@ -47,7 +48,7 @@ class MainUI(FramelessWindow):
     # 初始化界面
     def init_ui(self):
         # 主布局
-        self.main_Hlayout = MHLayout()
+        self.main_Hlayout = QHBoxLayout()
 
         # 插画
         self.label = QLabel()
@@ -63,7 +64,7 @@ class MainUI(FramelessWindow):
         self.init_auto_log_widget()
 
         # 堆叠界面
-        self.stacked = MSimpleAnimatedStackedWidget()
+        self.stacked = SimpleAnimatedStackedWidget()
         self.stacked.addWidget(self.log_widget) # 添加登录页
         self.stacked.addWidget(self.register_widget) # 添加注册页
         self.stacked.addWidget(self.auto_widget) # 添加注册页
@@ -74,7 +75,7 @@ class MainUI(FramelessWindow):
 
     def init_log_widget(self):
         # 登录界面
-        self.log_widget = MWidget()
+        self.log_widget = QWidget()
 
         # 垂直布局
         self.log_Vlayout = QVBoxLayout()
@@ -395,20 +396,6 @@ class MainUI(FramelessWindow):
                 "accent_color": None
             }
             File.auto_create_json_file(self.theme, theme)  # 主题配置
-
-        if not os.path.exists(self.zoom):
-            zoom = {
-                "zoom": False
-            }
-            File.auto_create_json_file(self.zoom, zoom)  # 主题配置
-
-        if not os.path.exists(self.wallpaper):
-            wallpaper = {
-                "wallpaper": False,
-                "silence": False,
-                "file": None
-            }
-            File.auto_create_json_file(self.wallpaper, wallpaper)  # 壁纸配置配置
 
 
 if __name__ == "__main__":

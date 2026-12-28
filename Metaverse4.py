@@ -1,26 +1,54 @@
 import ctypes
 import os
 import sys
-from datetime import datetime
+import datetime
+
+from MetaverseSDK.MetaverseAPI.Url import UrlBuilder
+from MetaverseSDK.MetaverseAPI.UrlKey import ContributorKey, RepoKey
+from MetaverseSDK.MetaverseResource.MetaverseFluentIcon import MetaverseFluentIcon
+from MetaverseSDK.MetaverseUI.MFluentWidgets.MLayoutSettingCard import LayoutComboBoxSettingCard, \
+    LayoutSwitchButtonSettingCard, LayoutSettingCard, LayoutHyperlinkButtonSettingCard, LayoutPrimaryButtonSettingCard, \
+    LayoutDangerButtonSettingCard
+from MetaverseSDK.MetaverseUI.MWidgets.MApplication import SingleApplication
+from lunar_python import Solar
 
 import requests
 from MetaverseSDK.MetaverseTool.Config.JsonConfigPool import JCP
 from MetaverseSDK.MetaverseUI.MCore.MPool.MBasePixmapPool import BPP
-from PyQt5.QtGui import QIcon, QPixmap,QColor
+from PyQt5.QtGui import QIcon, QPixmap, QColor, QDesktopServices
 from PyQt5.QtSvg import QSvgWidget
 from PyQt5.QtWidgets import QApplication, QLabel, QVBoxLayout, QHBoxLayout, QSpacerItem, QSizePolicy, QWidget
-from PyQt5.QtCore import Qt
+from PyQt5.QtCore import Qt, QEasingCurve, QUrl, QLocale
 from qfluentwidgets import FluentWindow, FluentIcon, PopUpAniStackedWidget, NavigationItemPosition, \
     TitleLabel, ProgressRing, SingleDirectionScrollArea, SimpleCardWidget, \
     BodyLabel, ComboBox, IconWidget, PushButton, CaptionLabel, StrongBodyLabel, SubtitleLabel, Pivot, \
     InfoBar, InfoBarPosition, Dialog, FlowLayout, TransparentToolButton, RoundMenu, Action, ToolButton, ImageLabel, \
-    setTheme, Theme
+    setTheme, Theme, setThemeColor, AdaptiveFlowLayout, SwitchButton, FluentTranslator
 from MetaverseSDK.MetaverseTool import FilePath
 from MetaverseSDK.MetaverseResource import MetaverseWeatherPNG
+
+
+def is_spring_festival(target_date=None):
+    """
+    判断指定日期是否为春节（农历正月初一）
+    :param target_date: datetime.date 对象，默认为今天
+    :return: bool
+    """
+    if target_date is None:
+        target_date = datetime.date.today()
+
+    # 将公历日期转换为农历对象
+    solar = Solar.fromYmd(target_date.year, target_date.month, target_date.day)
+    lunar = solar.getLunar()
+
+    # 判断农历月份是否为1月，日期是否为1日
+    return lunar.getMonth() == 1 and lunar.getDay() == 1
+
 
 class MainUI(FluentWindow):
     def __init__(self):
         super().__init__()
+
         # 元境根目录
         self.metaverse_path = FilePath.get_appdata_roaming_path("Metaverse 4")
         # 用户目录
@@ -33,6 +61,7 @@ class MainUI(FluentWindow):
         # API密钥
 
         # 加入池
+        JCP.load(self.config_file)
         JCP.load(self.user_file)
 
         # 资源入池
@@ -114,6 +143,21 @@ class MainUI(FluentWindow):
         self.init_window() # 初始化窗口
         self.init_navigationInterface() # 初始化导航栏
 
+        #if is_spring_festival(datetime.date(2027,2,6)):
+        if is_spring_festival():
+            print("今天是春节")
+            setThemeColor(QColor("#E60012"))
+            self.setCustomBackgroundColor(QColor("#6E0F14"), QColor("#6E0F14"))
+            bar = InfoBar(
+                icon=FluentIcon.INFO,
+                title="🎉",
+                content="今天是春节",
+                duration=-1,  # 不自动消失
+                position=InfoBarPosition.TOP,
+                parent=self
+            )
+            bar.setCustomBackgroundColor(QColor("#6E0F14"),QColor("#6E0F14"))
+
     # 初始化窗口
     def init_window(self):
         # 基础属性
@@ -133,61 +177,61 @@ class MainUI(FluentWindow):
     # 初始化导航栏
     def init_navigationInterface(self):
         # 主页
-        self.homepage = QWidget(self)
-        self.homepage.setObjectName("Home")
+        self.Home = QWidget(self)
+        self.Home.setObjectName("Home")
         self.init_homepage()# 初始化主页
         self.addSubInterface(
-            self.homepage,
+            self.Home,
             FluentIcon.HOME,
             "主页"
         )
 
         # 仪表盘
-        self.dashboard = QWidget(self)
-        self.dashboard.setObjectName("DashBoard")
+        self.DashBoard = QWidget(self)
+        self.DashBoard.setObjectName("DashBoard")
         self.init_dashboard()  # 初始化仪表盘
         self.addSubInterface(
-            self.dashboard,
+            self.DashBoard,
             FluentIcon.SPEED_HIGH,
             "仪表盘"
         )
 
         # 天气
-        self.weather = QWidget(self)
-        self.weather.setObjectName("Weather")
+        self.Weather = QWidget(self)
+        self.Weather.setObjectName("Weather")
         self.init_weather() # 初始化天气
         self.addSubInterface(
-            self.weather,
+            self.Weather,
             FluentIcon.BRIGHTNESS,
             "天气"
         )
 
         # 库
-        self.library = QWidget(self)
-        self.library.setObjectName("Library")
+        self.Library = QWidget(self)
+        self.Library.setObjectName("Library")
         self.init_library() # 初始化库
         self.addSubInterface(
-            self.library,
+            self.Library,
             FluentIcon.LIBRARY,
             "库"
         )
 
         # 账户
-        self.accounts = QWidget(self)
-        self.accounts.setObjectName("Accounts")
+        self.Accounts = QWidget(self)
+        self.Accounts.setObjectName("Accounts")
         self.addSubInterface(
-            self.accounts,
+            self.Accounts,
             "M4.png",
             "User",
             NavigationItemPosition.BOTTOM
         )
 
         # 设置
-        self.setting = QWidget(self)
-        self.setting.setObjectName("Setting")
+        self.Setting = QWidget(self)
+        self.Setting.setObjectName("Setting")
         self.init_setting() # 初始化设置
         self.addSubInterface(
-            self.setting,
+            self.Setting,
             FluentIcon.SETTING,
             "设置",
             position=NavigationItemPosition.BOTTOM
@@ -195,7 +239,7 @@ class MainUI(FluentWindow):
 
     # 初始化主页
     def init_homepage(self):
-        layout = QVBoxLayout(self.homepage) # 布局
+        layout = QVBoxLayout(self.Home) # 布局
 
         layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
         self.welcome_label = TitleLabel(f"欢迎,")
@@ -210,7 +254,7 @@ class MainUI(FluentWindow):
     # 初始化仪表盘
     def init_dashboard(self):
         # 嵌入垂直布局
-        self.dashboard_vlayout = QVBoxLayout(self.dashboard)
+        self.dashboard_vlayout = QVBoxLayout(self.DashBoard)
 
         self.progress_ring1 = ProgressRing()
         self.progress_ring1.setTextVisible(True)
@@ -1348,7 +1392,7 @@ class MainUI(FluentWindow):
             self.weather_view_layout.addWidget(weather_life_card)
 
         # 嵌入垂直布局
-        self.weather_vlayout = QVBoxLayout(self.weather)
+        self.weather_vlayout = QVBoxLayout(self.Weather)
 
         # 嵌入滚动画布
         self.weather_scrollArea = SingleDirectionScrollArea(orient=Qt.Vertical)
@@ -1384,7 +1428,7 @@ class MainUI(FluentWindow):
     # 初始化库
     def init_library(self):
         # 嵌入垂直布局
-        self.library_vlayout = QVBoxLayout(self.library)
+        self.library_vlayout = QVBoxLayout(self.Library)
 
         # 嵌入滚动画布
         self.library_scrollArea = SingleDirectionScrollArea(orient=Qt.Vertical)
@@ -1395,11 +1439,12 @@ class MainUI(FluentWindow):
         # 设置视图
         library_view = QWidget()
         library_view.setStyleSheet("QWidget{background: transparent}") # 视图透明
-        self.library_view_layout = FlowLayout(library_view) #视图布局
+        self.library_view_layout = AdaptiveFlowLayout(library_view,needAni=True) #视图布局
+        self.library_view_layout.setAnimation(250, QEasingCurve.OutQuad)
         self.library_view_layout.setSpacing(5) # 设置间距
         self.library_view_layout.setContentsMargins(0, 0, 0, 0)
 
-        for i in range(5):
+        for i in range(40):
             # 卡片
             card = SimpleCardWidget()
             layout = QVBoxLayout()
@@ -1447,63 +1492,143 @@ class MainUI(FluentWindow):
     # 初始化设置
     def init_setting(self):
         # 嵌入垂直布局
-        self.setting_vlayout = QVBoxLayout(self.setting)
+        self.setting_vlayout = QVBoxLayout(self.Setting)
+        # 标题布局
+        title_layout = QHBoxLayout()
+        title_layout.setContentsMargins(10, 10, 0, 0)
+        title_layout.addWidget(TitleLabel("设置"))
+        self.setting_vlayout.addLayout(title_layout)
+
         # 滚动画布
-        self.setting_scrollArea = SingleDirectionScrollArea(orient=Qt.Vertical) # 竖直方向
-        self.setting_scrollArea.setWidgetResizable(True) # 内部控件可调整大小
+        self.setting_scrollArea = SingleDirectionScrollArea(orient=Qt.Vertical)  # 竖直方向
+        self.setting_scrollArea.setWidgetResizable(True)  # 内部控件可调整大小
         self.setting_scrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        self.setting_scrollArea.setStyleSheet("QScrollArea{background: transparent; border: none}") # 滚动区域透明
+        self.setting_scrollArea.setStyleSheet("QScrollArea{background: transparent; border: none}")  # 滚动区域透明
 
         # 设置视图
         self.setting_view = QWidget()
-        self.setting_view.setStyleSheet("QWidget{background: transparent}") # 视图透明
-        self.setting_view_layout = QVBoxLayout(self.setting_view) #视图布局
+        self.setting_view.setStyleSheet("QWidget{background: transparent}")  # 视图透明
+        self.setting_view_layout = QVBoxLayout(self.setting_view)  # 视图布局
 
         # 主题标题
-        self.setting_view_layout.addWidget(StrongBodyLabel("主题"))
+        self.setting_view_layout.addWidget(BodyLabel("主题"))
         # 主题卡片
-        card = SimpleCardWidget() # 简单卡片
-        hBoxLayout = QHBoxLayout() # 水平布局
+        card = LayoutComboBoxSettingCard(FluentIcon.PALETTE, "主题模式", "设置配色方案")
+        card.addItems(["明亮", "黑暗", "自动"])
+        #card.setCurrentText(self.twist_theme_map[JCP.get("config.json", ["setting", "theme_model"], "LIGHT")])  # 默认选中
+        #ard.currentTextChanged.connect(self.update_theme_model)  # 等待初始化后绑定信号
+        self.setting_view_layout.addWidget(card)
+        # 云母卡片
+        card = SimpleCardWidget()
+        hBoxLayout = QHBoxLayout()  # 水平布局
         hBoxLayout.setContentsMargins(20, 10, 10, 10)
         hBoxLayout.setSpacing(15)
-        iconWidget = IconWidget(FluentIcon.PALETTE) # 图标界面
+        iconWidget = IconWidget(FluentIcon.TRANSPARENT)  # 图标界面
         iconWidget.setFixedSize(24, 24)
-        vBoxLayout = QVBoxLayout() # 垂直布局
+        vBoxLayout = QVBoxLayout()  # 垂直布局
         vBoxLayout.setSpacing(0)
-        vBoxLayout.addWidget(BodyLabel("主题模式")) # 文字标签
-        contentLabel = CaptionLabel("设置配色方案") # 字幕标签
+        vBoxLayout.addWidget(BodyLabel("云母效果"))  # 文字标签
+        contentLabel = CaptionLabel("窗口和表面显示半透明")  # 字幕标签
         contentLabel.setTextColor("#606060", "#d2d2d2")
         vBoxLayout.addWidget(contentLabel)
-        self.themem_model_combox = ComboBox() # 下拉框
-        self.themem_model_combox.setFixedWidth(120)
-        self.themem_model_combox.addItems(["明亮", "黑暗", "自动"])
-        hBoxLayout.addWidget(iconWidget) # 添加到布局
+        self.mica_effect_switch = SwitchButton()  # 强制刷新按钮
+        #self.mica_effect_switch.setChecked(self.mica_effect)
+        #self.mica_effect_switch.checkedChanged.connect(lambda key: self.update_mica_effect(key))
+        self.mica_effect_switch.setFixedWidth(80)
+        hBoxLayout.addWidget(iconWidget)  # 添加到布局
         hBoxLayout.addLayout(vBoxLayout)
-        hBoxLayout.addWidget(self.themem_model_combox)
-        card.setLayout(hBoxLayout) # 设置卡片布局
+        hBoxLayout.addWidget(self.mica_effect_switch)
+        card.setLayout(hBoxLayout)  # 设置卡片布局
         card.setFixedHeight(70)
-        self.setting_view_layout.addWidget(card) # 添加卡片到滚动窗口
-        # 强调色卡片
-        card = SimpleCardWidget() # 简单卡片
-        hBoxLayout = QHBoxLayout() # 水平布局
-        hBoxLayout.setContentsMargins(20, 10, 10, 10)
-        hBoxLayout.setSpacing(15)
-        iconWidget = IconWidget(FluentIcon.HIGHTLIGHT) # 图标界面
-        iconWidget.setFixedSize(24, 24)
-        vBoxLayout = QVBoxLayout() # 垂直布局
-        vBoxLayout.setSpacing(0)
-        vBoxLayout.addWidget(BodyLabel("强调色")) # 文字标签
-        contentLabel = CaptionLabel("设置主题强调色") # 字幕标签
-        contentLabel.setTextColor("#606060", "#d2d2d2")
-        vBoxLayout.addWidget(contentLabel)
-        button = PushButton("选择颜色") # 颜色选择器按钮
-        button.setFixedWidth(120)
-        hBoxLayout.addWidget(iconWidget) # 添加到布局
-        hBoxLayout.addLayout(vBoxLayout)
-        hBoxLayout.addWidget(button)
-        card.setLayout(hBoxLayout) # 设置卡片布局
-        card.setFixedHeight(70)
-        self.setting_view_layout.addWidget(card) # 添加卡片到滚动窗口
+        self.setting_view_layout.addWidget(card)  # 添加卡片到滚动窗口
+
+        # 间隔弹簧
+        self.setting_view_layout.addItem(QSpacerItem(20, 20, QSizePolicy.Fixed, QSizePolicy.Fixed))
+
+        # 缩放标题
+        self.setting_view_layout.addWidget(BodyLabel("缩放"))
+        # 启用DPI缩放卡片
+        card = LayoutSwitchButtonSettingCard(FluentIcon.ZOOM, "开启DPI缩放", "开启高DPI感知缩放")
+        card.setChecked(True)
+        card.setEnabled(False)
+        self.setting_view_layout.addWidget(card)
+        # 启用非整数缩放卡片
+        card = LayoutSwitchButtonSettingCard(FluentIcon.ZOOM, "启用非整数缩放", "支持高DPI感知非整数缩放比")
+        card.setChecked(True)
+        card.setEnabled(False)
+        self.setting_view_layout.addWidget(card)
+        # 启用高DPI像素映射
+        card = LayoutSwitchButtonSettingCard(FluentIcon.ZOOM, "启用高DPI像素映射", "启用高DPI图像资源自动适配")
+        card.setChecked(True)
+        card.setEnabled(False)
+        self.setting_view_layout.addWidget(card)
+
+        # 间隔弹簧
+        self.setting_view_layout.addItem(QSpacerItem(20, 20, QSizePolicy.Fixed, QSizePolicy.Fixed))
+
+        # 修复标题
+        self.setting_view_layout.addWidget(BodyLabel("紧急修复"))
+        # 禁止创建原生控件同级窗口卡片
+        card = LayoutSwitchButtonSettingCard(FluentIcon.VPN,"禁止创建原生控件同级窗口","紧急修复FluentWindow窗口拉伸与Dialog焦点统一")
+        card.setChecked(True)
+        card.setEnabled(False)
+        self.setting_view_layout.addWidget(card)
+
+        # 间隔弹簧
+        self.setting_view_layout.addItem(QSpacerItem(20, 20, QSizePolicy.Fixed, QSizePolicy.Fixed))
+
+        # 关于标题
+        self.setting_view_layout.addWidget(BodyLabel("关于"))
+        # 关于卡片
+        card = LayoutSettingCard(FluentIcon.INFO, "版本", f"Metaverse 4 {1}")
+        self.setting_view_layout.addWidget(card)  # 添加卡片到滚动窗口
+        # 工作室卡片
+        card = LayoutSettingCard(FluentIcon.INFO, "工作室", "STD Studio")
+        self.setting_view_layout.addWidget(card)  # 添加卡片到滚动窗口
+
+        # 间隔弹簧
+        self.setting_view_layout.addItem(QSpacerItem(20, 20, QSizePolicy.Fixed, QSizePolicy.Fixed))
+
+        # Github标题
+        self.setting_view_layout.addWidget(BodyLabel("Github"))
+        # Github卡片
+        card = LayoutHyperlinkButtonSettingCard(FluentIcon.GITHUB, "仓库页", "前往Metaverse 4仓库页", "前往",
+                                                UrlBuilder.GithubRepo(ContributorKey.H009, RepoKey.M4))
+        self.setting_view_layout.addWidget(card)  # 添加卡片到滚动窗口
+        card = LayoutHyperlinkButtonSettingCard(FluentIcon.GITHUB, "发布页", "前往Metaverse 4发布页", "前往",
+                                                UrlBuilder.GithubRepoReleases(ContributorKey.H009, RepoKey.M4))
+        self.setting_view_layout.addWidget(card)
+        card = LayoutPrimaryButtonSettingCard(FluentIcon.GITHUB, "提交反馈", "通过提交反馈帮助改进Metaverse 4", "提交反馈")
+        card.clickedChanged.connect(
+            lambda: QDesktopServices.openUrl(QUrl(UrlBuilder.GithubRepoIssues(ContributorKey.H009, RepoKey.M4))))
+        self.setting_view_layout.addWidget(card)
+        card = LayoutPrimaryButtonSettingCard(FluentIcon.GITHUB, "检查更新", "检查是否有可用更新", "检查更新")
+        #card.clickedChanged.connect(self.get_new_version)
+        self.setting_view_layout.addWidget(card)
+        card = LayoutSwitchButtonSettingCard(FluentIcon.GITHUB, "启动时检查更新", "启动程序时检查是否有可用更新")
+        #card.setChecked(self.startup_check_update)
+        #card.checkedChanged.connect(self.update_startup_check_update)
+        self.setting_view_layout.addWidget(card)
+
+        # 间隔弹簧
+        self.setting_view_layout.addItem(QSpacerItem(20, 20, QSizePolicy.Fixed, QSizePolicy.Fixed))
+
+        # 配置标题
+        self.setting_view_layout.addWidget(BodyLabel("配置"))
+        # 自动保存卡片
+        card = LayoutSwitchButtonSettingCard(FluentIcon.SETTING, "自动保存", "一段时间过后自动将池落盘")
+        #card.setChecked(self.auto_save)
+        self.setting_view_layout.addWidget(card)
+        # 自动保存间隔卡片
+        card = LayoutComboBoxSettingCard(FluentIcon.SETTING, "自动保存间隔", "自动将池落盘间隔时长")
+        card.addItems(["30s", "1min", "5min", "10min", "30min", "1h"])
+        #card.setCurrentText(self.auto_save_interval)
+        #card.activated.connect(self.update_auto_save_interval)
+        self.setting_view_layout.addWidget(card)
+        # 强制退出卡片
+        card = LayoutDangerButtonSettingCard(FluentIcon.SETTING, "强制退出", "放弃本次保存强制退出程序", "强制退出")
+        #card.clickedChanged.connect(self.force_quit)
+        self.setting_view_layout.addWidget(card)
 
         # 底部弹簧
         self.setting_view_layout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
@@ -1852,6 +1977,8 @@ class MainUI(FluentWindow):
 
 
 if __name__ == "__main__":
+    # 创建翻译器
+    translator = FluentTranslator(QLocale(QLocale.Chinese, QLocale.China))
 
     # 禁止创建原生控件同级窗口
     QApplication.setAttribute(Qt.ApplicationAttribute.AA_DontCreateNativeWidgetSiblings)
@@ -1862,7 +1989,9 @@ if __name__ == "__main__":
     # 使用高 DPI 像素映射
     QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
 
-    app = QApplication([])
+    app = SingleApplication("M4", sys.argv)
+    # 安装翻译器
+    app.installTranslator(translator)
     # 主题
     # if model == "Light":
     #     setTheme(Theme.LIGHT)
