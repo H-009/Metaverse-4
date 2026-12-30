@@ -2,6 +2,7 @@ import ctypes
 import os
 import sys
 
+from MetaverseSDK.MetaverseTool.Config.JsonConfigPool import JCP
 from MetaverseSDK.MetaverseUI.MWidgets.MStackedWidget import SimpleAnimatedStackedWidget
 from PyQt5.QtGui import QIcon, QRegExpValidator
 from PyQt5.QtWidgets import QApplication, QLabel, QVBoxLayout, QLineEdit, QSpacerItem, QSizePolicy, QHBoxLayout, QWidget
@@ -11,8 +12,8 @@ from qfluentwidgets.components.widgets.frameless_window import FramelessWindow
 from qframelesswindow import AcrylicWindow
 from PyQt5 import QtGui
 
-from MetaverseSDK.MetaverseUI.MWidgets import MWidget
-from MetaverseSDK.MetaverseTool import Adaptive,File,Treatment
+from MetaverseSDK.MetaverseUI.MWidgets.MWidget import TransparentWidget
+from MetaverseSDK.MetaverseTool import Adaptive, File, Treatment, FilePath
 
 from PyQt5.QtCore import Qt, QRegExp, pyqtSignal
 
@@ -21,11 +22,17 @@ class MainUI(FramelessWindow):
     window_closed = pyqtSignal(bool) # 窗口信号
     def __init__(self):
         super().__init__()
-        self.path = os.getenv('APPDATA')+"\\STD Studio\\Metaverse 4\\Users\\"
-        self.config = os.getenv('APPDATA')+"\\STD Studio\\Metaverse 4\\Config\\login.json"
-        self.theme = os.getenv('APPDATA') + "\\STD Studio\\Metaverse 4\\Config\\theme.json"
-        self.zoom = os.getenv('APPDATA') + "\\STD Studio\\Metaverse 4\\Config\\zoom.json"
-        self.wallpaper = os.getenv('APPDATA') + "\\STD Studio\\Metaverse 4\\Config\\wallpaper.json"
+        # 元境根目录
+        self.metaverse_path = FilePath.get_appdata_roaming_path("Metaverse 4")
+        # 用户目录
+        self.user_path = os.path.join(self.metaverse_path,"User")
+        # 配置文件
+        self.config_file = os.path.join(self.metaverse_path,"config.json")
+
+
+        # 配置入池
+        JCP.load(self.config_file)
+
         self.init_ui() # 初始化控件
         self.init_window() # 初始化窗口
 
@@ -138,7 +145,7 @@ class MainUI(FramelessWindow):
 
     def init_register_widget(self):
         # 注册界面
-        self.register_widget = MWidget()
+        self.register_widget = TransparentWidget()
 
         # 垂直布局
         self.register_Vlayout = QVBoxLayout()
@@ -212,7 +219,7 @@ class MainUI(FramelessWindow):
 
     def init_auto_log_widget(self):
         # 自动登录界面
-        self.auto_widget = MWidget()
+        self.auto_widget = TransparentWidget()
 
         # 垂直布局
         self.auto_Vlayout = QVBoxLayout()
@@ -258,18 +265,23 @@ class MainUI(FramelessWindow):
 
     # 设置页
     def set_page(self):
+        config = JCP.get(self.config_file,["config","user"],None)
+
         # 没有用户配置
-        if not os.path.exists(self.config):
+        if len(os.listdir(self.user_path)) == 0:
             self.stacked.setCurrentIndexNoAnimation(1) # 注册
         # 配置为空
-        elif File.read_json(self.config)["select_user"] is None:
+        elif config is None:
             self.stacked.setCurrentIndexNoAnimation(0) # 登录
         # 有用户
         else:
-            select_user = File.read_json(self.config)["select_user"]
-            user_name = File.read_json(f"{self.path + select_user}.json")["user_name"]
-            user_image = File.read_json(f"{self.path + select_user}.json")["user_image"]
-            remember_password = File.read_json(f"{self.path + select_user}.json")["remember_password"]
+            select_user = f"{File.read_json(self.config_file)['config']['user']}.json"
+            # 用户入池
+            self.user_file = os.path.join(self.user_path,select_user)
+            JCP.load(self.user_file)
+            user_name = JCP.get(self.user_file,["user_name"])
+            user_image = JCP.get(self.user_file,["user_image"])
+            remember_password = JCP.get(self.user_file,["remember_password"])
             if remember_password: # 是自动登录
                 self.stacked.setCurrentIndexNoAnimation(2)
                 self.auto_user_name_label.setText(user_name)
@@ -278,24 +290,13 @@ class MainUI(FramelessWindow):
                     self.auto_logo_label.setMinimumSize(150, 150)
                     self.auto_logo_label.setMaximumSize(150, 150)
                     self.auto_logo_label.setPixmap(QtGui.QPixmap(user_image))
-            else:  # 验证登录
-                self.stacked.setCurrentIndexNoAnimation(3)
-                self.verify_user_name_label.setText(user_name)
-                # 设置头像
-                if not user_image is None:
-                    self.verify_logo_label.setMinimumSize(150, 150)
-                    self.verify_logo_label.setMaximumSize(150, 150)
-                    self.verify_logo_label.setPixmap(QtGui.QPixmap(user_image))
-
-
 
     # 登录
     def log(self,name,key):
-
         # 构建的用户文件
-        user_file = self.path + f"{name}.json"
+        user_file = os.path.join(self.user_path,f"{name}.json")
 
-        if os.path.exists(self.path+f"{name}.json"): # 用户文件存在
+        if os.path.exists(user_file): # 用户文件存在
             if Treatment.hash_str(key) != File.read_json(user_file)["user_key"]: # 密码与用户文件中的不一致
                 InfoBar.warning(
                     title='警告',
@@ -308,7 +309,10 @@ class MainUI(FramelessWindow):
                 )
             else: # 全部一致
                 if self.remember_key.isChecked():  # 自动登录 记住密码
-                    File.auto_create_json_file(self.config, {"select_user":name})  # 更新用户配置
+                    JCP.update(self.config_file,["config","user"],name) # 更新用户配置
+                    # 用户入池
+                    self.user_file = os.path.join(self.user_path, f"{name}.json")
+                    JCP.load(self.user_file)
                 self.login_success(name) # 登录成功
         else: # 用户文件不存在
             InfoBar.warning(
@@ -355,26 +359,23 @@ class MainUI(FramelessWindow):
             )
 
         else: # 无异常
-            dicts = {
-                "user_name":name,
-                "user_image":None,
-                "user_key":Treatment.hash_str(key),
-                "remember_password":self.register_remember_key.isChecked()
-            }
 
-            File.auto_create_json_file(self.path+f"{name}.json",dicts) # 新用户
+            # 用户入池
+            self.user_file = os.path.join(self.user_path, f"{name}.json")
+            JCP.load(self.user_file)
+            JCP.update(self.user_file,["user_name"],name)
+            JCP.update(self.user_file,["user_image"],None)
+            JCP.update(self.user_file,["user_key"],Treatment.hash_str(key))
+            JCP.update(self.user_file,["remember_password"],self.register_remember_key.isChecked())
             if self.register_remember_key.isChecked(): # 自动登录 记住密码
-                File.auto_create_json_file(self.config, {"select_user":name}) # 更新用户配置
+                JCP.update(self.config_file, ["config", "user"], name)  # 更新用户配置
             self.login_success(name) # 执行登录
-            self.init_file() # 初始化文件
 
     # 注销
     def cancel(self):
         self.stacked.setCurrentIndex(0)
-        config = {
-            "select_user": None
-        }
-        File.auto_create_json_file(self.config, config)  # 更新用户配置
+        JCP.update(self.config_file, ["config", "user"], None)# 更新用户配置
+        JCP.save()
 
 
     # 忘记密码
@@ -385,18 +386,8 @@ class MainUI(FramelessWindow):
     def login_success(self,name):
         print(f"{name} 登录成功")
         self.window_closed.emit(True)
+        JCP.save()
         self.close()
-
-    # 初始化文件
-    def init_file(self):
-        # 文件不存在创建
-        if not os.path.exists(self.theme):
-            theme = {
-                "theme_mode": "Auto",
-                "accent_color": None
-            }
-            File.auto_create_json_file(self.theme, theme)  # 主题配置
-
 
 if __name__ == "__main__":
     app = QApplication([])
